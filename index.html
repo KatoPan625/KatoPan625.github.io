@@ -115,30 +115,32 @@
       <article class="project">
         <div class="p-index">04</div>
         <div class="p-body">
-          <p class="p-meta">2026 · Coursework · Teams of 4–5</p>
-          <h3>Computer Vision Studies</h3>
-          <p>A series of group projects in classical computer vision, ending with low-contrast crack detection on asphalt roads.</p>
+          <p class="p-meta">2026 · Web app · Personal project</p>
+          <h3>DocSheet</h3>
+          <p>Turns the tables in Word reports into Excel workbooks or Google Sheets, one sheet per section. Files are processed entirely in the browser and never uploaded to a server.</p>
           <ul class="points">
-            <li>Crack detection: built baselines A/B/C, integrated the team's method and wrote the first experiment report.</li>
-            <li>Labs on CLAHE, adaptive thresholding and multi-scale Hough transforms (my part), with saved experiments.</li>
-            <li>Harris and Harris–Laplace corner detectors written from scratch, with unit tests.</li>
+            <li>Parses .docx directly: splits sections by Roman-numeral headings, merged header rows or numbered bold paragraphs, and fills vertically merged cells.</li>
+            <li>Merges many reports into one workbook with continuous numbering, filters, a statistics sheet and validation for missing IDs, impossible dates and duplicates.</li>
+            <li>Pushes results to Google Sheets with the narrow drive.file OAuth scope; deployed on Vercel.</li>
           </ul>
-          <ul class="chips"><li>Python</li><li>OpenCV</li><li>NumPy</li><li>Jupyter</li><li>pytest</li></ul>
-          <p class="status">Private repositories</p>
+          <ul class="chips"><li>TypeScript</li><li>React</li><li>Vite</li><li>ExcelJS</li><li>Google Sheets API</li><li>Vitest</li></ul>
+          <p class="status"><a href="https://github.com/KatoPan625/docsheet" rel="noopener">Source on GitHub</a> · <a href="https://docsheet-vn.vercel.app" rel="noopener">Live site</a></p>
         </div>
       </article>
 
       <article class="project">
         <div class="p-index">05</div>
         <div class="p-body">
-          <p class="p-meta">2025 · Tooling · Intelligent Transportation System</p>
-          <h3>Video Frame Extractor</h3>
-          <p>A small Python tool that turns street-traffic footage into numbered frames for a transportation dataset, sampling every frame or at fixed intervals.</p>
+          <p class="p-meta">2026 · Developer tooling · Personal project</p>
+          <h3>Dev Command Center</h3>
+          <p>A local dashboard that shows every git project on my machine in one place, with its GitHub and Vercel status and the state of the system it runs on.</p>
           <ul class="points">
-            <li>Writes frame number, file path and timestamp for every frame as CSV and JSON.</li>
+            <li>One card per repo: branch, uncommitted changes, ahead/behind, pull requests, issues, CI runs and the latest Vercel deploy, plus my own notes, tags and TODOs.</li>
+            <li>System tab with CPU, RAM and disk, Docker container controls and logs, listening ports and configurable scripts.</li>
+            <li>Listens on 127.0.0.1 only and issues a new access token on every start; tested with pytest.</li>
           </ul>
-          <ul class="chips"><li>Python</li><li>OpenCV</li></ul>
-          <p class="status">Private repository</p>
+          <ul class="chips"><li>Python</li><li>FastAPI</li><li>JavaScript</li><li>Docker</li><li>pytest</li></ul>
+          <p class="status"><a href="https://github.com/KatoPan625/DevCommandCenter" rel="noopener">Source on GitHub</a></p>
         </div>
       </article>
     </section>
@@ -167,11 +169,10 @@
     <section id="toolkit" class="section reveal">
       <header class="section-head"><span class="num">IV.</span><h2>Toolkit</h2></header>
       <dl class="ledger">
-        <div><dt>Backend</dt><dd>Python · FastAPI · TypeScript · PostgreSQL · Supabase</dd></div>
-        <div><dt>Web</dt><dd>React · Next.js</dd></div>
-        <div><dt>Mobile</dt><dd>Flutter · Dart</dd></div>
-        <div><dt>Infrastructure</dt><dd>Docker · Nginx · HAProxy · RabbitMQ · Ansible · Prometheus</dd></div>
-        <div><dt>Tools</dt><dd>Git · GitHub Actions · Vercel</dd></div>
+        <div><dt>Backend</dt><dd>Python · FastAPI · PostgreSQL</dd></div>
+        <div><dt>Frontend</dt><dd>TypeScript · React · Flutter</dd></div>
+        <div><dt>Tools</dt><dd>Git · Docker · Linux</dd></div>
+        <div><dt>AI</dt><dd>Claude Code · Gemini API</dd></div>
         <div><dt>Languages</dt><dd>Vietnamese · English</dd></div>
       </dl>
     </section>
