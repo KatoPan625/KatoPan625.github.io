@@ -97,7 +97,7 @@
         <div class="p-body">
           <h3>DocSheet</h3>
           <p class="p-meta">Personal project, 2026. Web app.</p>
-          <p>Turns the tables in Word files, PDFs, scans and photos into Excel workbooks or Google Sheets, one sheet per section. Files are read entirely in the browser and only leave it if you send the result to Google Sheets.</p>
+          <p>Turns tables in Word files, PDFs, scans and photos into Excel or Google Sheets.</p>
           <p class="status"><a class="glass" href="https://github.com/KatoPan625/docsheet" rel="noopener" aria-label="DocSheet source on GitHub">Source on GitHub</a> <a class="glass" href="https://docsheet-vn.vercel.app" rel="noopener" aria-label="DocSheet live site">Live site</a></p>
           <details>
             <summary class="glass">How DocSheet is built</summary>
@@ -105,7 +105,7 @@
                 <li>Reads scanned PDFs and phone photos with Vietnamese OCR in the browser, and keeps working offline after the first visit.</li>
                 <li>Parses .docx directly: splits sections by Roman-numeral headings, merged header rows or numbered bold paragraphs, and fills vertically merged cells.</li>
                 <li>Merges many reports into one workbook with continuous numbering, filters, a statistics sheet and validation for missing IDs, impossible dates and duplicates.</li>
-                <li>Pushes results to Google Sheets with the narrow drive.file OAuth scope; deployed on Vercel.</li>
+                <li>Files stay in the browser unless you push the result to Google Sheets, which uses the narrow drive.file OAuth scope; deployed on Vercel.</li>
               </ul>
               <p class="stack">TypeScript, React, Vite, ExcelJS, Tesseract.js, Google Sheets API, Vitest</p>
           </details>
@@ -125,18 +125,17 @@
         <div class="p-body">
           <h3>Network Quality Map</h3>
           <p class="p-meta">UTH × VNPT NET, team of 4, 2026. Backend and API.</p>
-          <p class="proof">Every province in Vietnam and all 168 wards and communes of Ho Chi Minh City, hour by hour.</p>
           <dl class="figures">
             <div><dt>provinces</dt><dd>34</dd></div>
             <div><dt>wards and communes</dt><dd>168</dd></div>
             <div><dt>of hourly data, simulated</dt><dd>30 days</dd></div>
           </dl>
-          <p>A web map that shows 4G mobile network quality by region, built during the UTH × VNPT NET enterprise semester. KPIs are computed per cell and rolled up to provinces and wards with traffic-weighted averages.</p>
+          <p>Shows 4G network quality on a map of Vietnam, by province and by ward in Ho Chi Minh City.</p>
           <p class="status"><a class="glass" href="https://github.com/KatoPan625/n4-6-network-quality-map" rel="noopener" aria-label="Network Quality Map source on GitHub">Source on GitHub</a></p>
           <details>
             <summary class="glass">How Network Quality Map is built</summary>
               <ul class="points">
-                <li>Built the FastAPI backend on PostgreSQL 17 with PostGIS, and wrote the API contract for the map frontend.</li>
+                <li>Built the FastAPI backend on PostgreSQL 17 with PostGIS, and wrote the API contract for the map frontend. KPIs are rolled up from cells with traffic-weighted averages.</li>
                 <li>Covers 34 provinces and 168 wards and communes, hourly over 30 days, on clearly labelled simulated data.</li>
                 <li>Only aggregated figures are exposed; no station coordinates or subscriber data.</li>
               </ul>
@@ -158,8 +157,7 @@
         <div class="p-body">
           <h3>Student OS</h3>
           <p class="p-meta">Personal project, 2026. Full stack.</p>
-          <p class="proof">Turns a plain sentence into a deadline or a class on the calendar.</p>
-          <p>A personal study dashboard: subjects, assignments on a To do / Doing / Done board, and a calendar of classes and deadlines in Vietnam time.</p>
+          <p>Keeps subjects, assignments and classes in one place, and adds new ones from a plain sentence.</p>
           <p class="status"><a class="glass" href="https://github.com/KatoPan625/student-os" rel="noopener" aria-label="Student OS source on GitHub">Source on GitHub</a> <a class="glass" href="https://panstudentos.vercel.app" rel="noopener" aria-label="Student OS live site">Live site</a></p>
           <details>
             <summary class="glass">How Student OS is built</summary>
@@ -190,8 +188,7 @@
         <div class="p-body">
           <h3>Dev Command Center</h3>
           <p class="p-meta">Personal project, 2026. Developer tooling.</p>
-          <p class="proof">Reachable only from this machine, with a new access token on every start.</p>
-          <p>A local dashboard that shows every git project on my machine in one place, with its GitHub and Vercel status and the state of the system it runs on.</p>
+          <p>Shows the status of every git project on my machine in one dashboard.</p>
           <p class="status"><a class="glass" href="https://github.com/KatoPan625/DevCommandCenter" rel="noopener" aria-label="Dev Command Center source on GitHub">Source on GitHub</a></p>
           <details>
             <summary class="glass">How Dev Command Center is built</summary>
@@ -219,13 +216,12 @@
         <div class="p-body">
           <h3>ReceiptLens</h3>
           <p class="p-meta">Personal project, 2026. Backend, networking and cloud. No longer in active development.</p>
-          <p class="proof">9,074 requests, 0 errors and a p95 of 10.72 ms in a load test at 80 requests per second.</p>
           <dl class="figures">
             <div><dt>requests at 80 per second</dt><dd>9,074</dd></div>
             <div><dt>errors</dt><dd>0</dd></div>
             <div><dt>p95 response time</dt><dd>10.72 ms</dd></div>
           </dl>
-          <p>Snap a receipt and it reads the merchant, date and total, then adds it to your monthly spending. Tested on synthetic receipts so far. A self-hosted, zero-cost rebuild of common Google Cloud patterns: secure networking, load balancing, event-driven processing and ML-based OCR.</p>
+          <p>Reads the merchant, date and total from a receipt photo and adds it to monthly spending.</p>
           <p class="status"><a class="glass" href="https://github.com/KatoPan625/receiptlens" rel="noopener" aria-label="ReceiptLens source on GitHub">Source on GitHub</a></p>
           <details>
             <summary class="glass">How ReceiptLens is built</summary>
@@ -239,7 +235,7 @@
               <ul class="points">
                 <li>Three isolated Docker networks with an Internet-less data tier; one TLS entry point behind Nginx with ModSecurity and the OWASP Core Rule Set.</li>
                 <li>HAProxy across API replicas with a metrics-driven autoscaler: 9,074 requests at 80 req/s, 0 errors, p95 10.72 ms.</li>
-                <li>FastAPI and PostgreSQL, images in S3-compatible storage, RabbitMQ with dead-lettering, and a PaddleOCR worker for Vietnamese receipts.</li>
+                <li>FastAPI and PostgreSQL, images in S3-compatible storage, RabbitMQ with dead-lettering, and a PaddleOCR worker for Vietnamese receipts, tested on synthetic receipts so far.</li>
                 <li>Flutter client for Android and the web, Prometheus and Grafana, CI with a Trivy gate, and a one-command Ansible rebuild on an empty Ubuntu server.</li>
               </ul>
               <p class="stack">FastAPI, PostgreSQL, Docker, RabbitMQ, HAProxy, Ansible, Flutter</p>

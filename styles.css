@@ -150,7 +150,6 @@ h3 { font-size: 1.75rem; line-height: 1.15; letter-spacing: -.025em; }
 .project:first-child h3 { font-size: 2.25rem; }
 .p-meta { margin: 6px 0 16px; font-size: .9375rem; color: var(--muted); }
 .status { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 18px; color: var(--muted); }
-.proof { margin-bottom: 12px; font-weight: 600; text-wrap: balance; }
 /* Links sit on the artwork, so the glass has something to bend */
 .p-body { position: relative; }
 .art + .p-body .status:has(a) { position: absolute; bottom: 100%; left: 32px; margin: 0 0 20px; gap: 12px; }
@@ -190,10 +189,14 @@ details[open] summary::before { rotate: 45deg; }
 .links { display: flex; gap: 12px; justify-content: center; list-style: none; padding: 0; margin: 26px 0 0; }
 .colophon { padding: 24px 24px 48px; text-align: center; font-size: .875rem; color: var(--muted); }
 
-/* DocSheet demo: glass pours across a Word table and leaves an Excel sheet behind it */
-.convert { padding: 44px 32px 32px; background: #0f5132; color: #1d1d1f; }
+/* DocSheet demo: glass pours across a Word table and leaves an Excel sheet behind it.
+   Word is blue and Excel is green; the button wears the colour of the format it leads to. */
+.convert { --run: 1.5s cubic-bezier(.6, 0, .3, 1); padding: 44px 32px 32px; background: #143a7b; color: #1d1d1f; transition: background-color var(--run); }
+.convert[data-state="excel"] { background: #0f5132; }
+.convert .btn.primary { background-color: #107c41; transition: scale .45s cubic-bezier(.3, 1.9, .5, 1), background-color .4s; }
+.convert[data-state="excel"] .btn.primary { background-color: #185abd; }
 .stage {
-  --pour: clamp(56px, 10cqw, 90px); --run: 1.5s cubic-bezier(.6, 0, .3, 1);
+  --pour: clamp(56px, 10cqw, 90px);
   position: relative; display: grid; max-width: 800px; margin: 0 auto; overflow: hidden;
   border-radius: 14px; container-type: inline-size;
 }
@@ -203,6 +206,8 @@ details[open] summary::before { rotate: 45deg; }
 .pane :is(th, td) { width: 25%; padding: 9px 12px; border: 1px solid #c7c7cc; text-align: left; font-weight: 400; }
 .pane thead th { font-weight: 600; }
 .word { font-family: Cambria, Georgia, "Times New Roman", serif; }
+.word caption { background: #185abd; color: #fff; }
+.word thead th { background: #e8eef9; }
 .word tbody th { font-weight: 700; }
 .sheet { clip-path: inset(0 calc(100% + var(--pour) / 2) 0 0); transition: clip-path var(--run); }
 .sheet caption { background: #1d6f42; color: #fff; }
@@ -301,12 +306,11 @@ html:has(.case[open]) { overflow: hidden; }
 .case .map-note { max-width: 860px; margin: 0 auto; padding-inline: 0; }
 .case .p-body { max-width: 860px; margin: 0 auto; padding: 36px 0 0; }
 .case .p-body h3 { font-size: clamp(2.25rem, 5vw, 3.75rem); line-height: 1.08; letter-spacing: -.035em; }
-.case .p-body > p:not(.p-meta, .proof, .status) { font-size: 1.1875rem; }
+.case .p-body > p:not(.p-meta, .status) { font-size: 1.1875rem; }
 .case summary { display: none; }
 /* The numbers replace the sentence that says the same on the card */
 .figures { display: none; }
 .case .figures { display: flex; flex-wrap: wrap; gap: 20px 44px; margin: 4px 0 24px; }
-.case .proof:has(+ .figures) { display: none; }
 .figures div { display: flex; flex-direction: column-reverse; }
 .figures dt { color: var(--muted); font-size: .9375rem; }
 .figures dd { margin: 0; font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; line-height: 1.1; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
@@ -317,7 +321,7 @@ html:has(.case[open]) { overflow: hidden; }
   .case .p-body > h3 { grid-column: 1 / -1; margin-bottom: 24px; }
   .case .p-body > .p-meta { grid-column: 1; grid-row: 2; margin: 0; }
   .case .p-body > .status { grid-column: 1; grid-row: 3 / span 3; margin-top: 16px; flex-direction: column; align-items: flex-start; gap: 12px; }
-  .case .p-body > :is(.proof, .figures) { grid-row: 2; }
+  .case .p-body > .figures { grid-row: 2; }
 }
 .case .points { max-width: 44em; }
 .project:empty { visibility: hidden; }
