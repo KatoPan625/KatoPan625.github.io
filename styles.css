@@ -69,6 +69,8 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 }
 .bar a:hover { text-decoration: none; background: var(--glass-active); }
 .bar a[aria-current] { background: var(--glass-active); }
+/* Inside the link: the bar clips what sticks out */
+.bar a:focus-visible { outline-offset: -3px; }
 .bar .home { font-weight: 600; }
 .theme {
   position: fixed; z-index: 5; top: 16px; right: 20px; width: 48px; height: 48px;
