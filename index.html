@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Phước An (Pan) · Backend & Web Developer</title>
-  <meta name="description" content="Phước An (Pan), IT student at UTH. Backend services and APIs, web and mobile apps." />
+  <meta name="description" content="Phước An (Pan), backend and web developer. Backend services and APIs, web and mobile apps." />
   <meta name="color-scheme" content="dark" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -27,6 +27,7 @@
       <a href="#experience">Experience</a>
       <a href="#toolkit">Toolkit</a>
       <a href="#contact">Contact</a>
+      <span class="drop" aria-hidden="true"></span>
     </nav>
     <button class="theme glass" type="button" aria-label="Toggle light and dark theme">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor"/></svg>
@@ -37,12 +38,11 @@
     <!-- Hero -->
     <section class="hero" id="top">
       <h1>Phước An</h1>
-      <p class="lead">IT student at UTH. I design backend services and APIs, the infrastructure they run on, and web and mobile apps that are calm to use and easy to maintain.</p>
+      <p class="lead">I design backend services and APIs, the infrastructure they run on, and web and mobile apps that are calm to use and easy to maintain.</p>
       <div class="cta">
-        <a class="btn primary" href="#work">View selected work</a>
+        <a class="btn glass primary" href="#work">View selected work</a>
         <a class="btn glass" href="#contact">Get in touch</a>
       </div>
-      <div class="lens" aria-hidden="true"></div>
     </section>
 
     <!-- About -->
@@ -51,8 +51,8 @@
       <div class="about">
         <p class="statement">Good software, like good typography, should get out of the way.</p>
         <div>
-          <p>I'm <strong>Phước An</strong>, though most people simply call me <strong>Pan</strong>. I study Information Technology at the University of Transport Ho Chi Minh City (UTH).</p>
-          <p>Most of my work sits on the backend: database schemas, REST APIs and the services behind them. On the front, I build web apps with React and Next.js and mobile apps with Flutter. I also work on networking and cloud infrastructure, with four Google Cloud skill badges in secure networking, load balancing, app development and ML data preparation. I also enjoy classical computer vision coursework, from contrast enhancement to corner detection.</p>
+          <p>I'm <strong>Phước An</strong>, though most people simply call me <strong>Pan</strong>. I previously studied Information Technology at the University of Transport Ho Chi Minh City (UTH).</p>
+          <p>Most of my work sits on the backend: database schemas, REST APIs and the services behind them. On the front, I build web apps with React and Next.js and mobile apps with Flutter. I also work on networking and cloud infrastructure, with four Google Cloud skill badges in secure networking, load balancing, app development and ML data preparation. I also enjoyed classical computer vision coursework, from contrast enhancement to corner detection.</p>
         </div>
       </div>
     </section>
@@ -67,9 +67,9 @@
           <h3>ReceiptLens</h3>
           <p class="p-meta">Personal project, 2026. Backend, networking and cloud.</p>
           <p>Snap a receipt and it reads the merchant, date and total, then adds it to your monthly spending. A self-hosted, zero-cost rebuild of the Google Cloud patterns behind my Skills Boost badges: secure networking, load balancing, event-driven processing and ML-based OCR.</p>
-          <p class="status"><a href="https://github.com/KatoPan625/receiptlens" rel="noopener" aria-label="ReceiptLens source on GitHub">Source on GitHub</a></p>
+          <p class="status"><a class="glass" href="https://github.com/KatoPan625/receiptlens" rel="noopener" aria-label="ReceiptLens source on GitHub">Source on GitHub</a></p>
           <details>
-            <summary>How ReceiptLens is built</summary>
+            <summary class="glass">How ReceiptLens is built</summary>
               <ul class="points">
                 <li>Three isolated Docker networks with an Internet-less data tier; one TLS entry point behind Nginx with ModSecurity and the OWASP Core Rule Set.</li>
                 <li>HAProxy across API replicas with a metrics-driven autoscaler: 9,074 requests at 80 req/s, 0 errors, p95 10.72 ms.</li>
@@ -89,7 +89,7 @@
           <p>A web map that shows 4G mobile network quality by region, built during the UTH × VNPT NET enterprise semester. KPIs are computed per cell and rolled up to provinces and wards with traffic-weighted averages.</p>
           <p class="status">Private repository</p>
           <details>
-            <summary>How Network Quality Map is built</summary>
+            <summary class="glass">How Network Quality Map is built</summary>
               <ul class="points">
                 <li>Built the FastAPI backend on PostgreSQL 17 with PostGIS, and wrote the API contract for the map frontend.</li>
                 <li>Covers 34 provinces and 168 wards of Ho Chi Minh City, hourly over 30 days, on clearly labelled simulated data.</li>
@@ -108,7 +108,7 @@
           <p>A personal study dashboard: subjects, assignments on a To do / Doing / Done board, and a calendar of classes and deadlines in Vietnam time.</p>
           <p class="status">Private repository</p>
           <details>
-            <summary>How Student OS is built</summary>
+            <summary class="glass">How Student OS is built</summary>
               <ul class="points">
                 <li>Email and password sign-in with Supabase Auth, data in Postgres.</li>
                 <li>A Gemini study assistant that adds deadlines and classes from plain sentences, with per-account rate limits.</li>
@@ -125,9 +125,9 @@
           <h3>DocSheet</h3>
           <p class="p-meta">Personal project, 2026. Web app.</p>
           <p>Turns the tables in Word reports into Excel workbooks or Google Sheets, one sheet per section. Files are processed entirely in the browser and never uploaded to a server.</p>
-          <p class="status"><a href="https://github.com/KatoPan625/docsheet" rel="noopener" aria-label="DocSheet source on GitHub">Source on GitHub</a> <a href="https://docsheet-vn.vercel.app" rel="noopener" aria-label="DocSheet live site">Live site</a></p>
+          <p class="status"><a class="glass" href="https://github.com/KatoPan625/docsheet" rel="noopener" aria-label="DocSheet source on GitHub">Source on GitHub</a> <a class="glass" href="https://docsheet-vn.vercel.app" rel="noopener" aria-label="DocSheet live site">Live site</a></p>
           <details>
-            <summary>How DocSheet is built</summary>
+            <summary class="glass">How DocSheet is built</summary>
               <ul class="points">
                 <li>Parses .docx directly: splits sections by Roman-numeral headings, merged header rows or numbered bold paragraphs, and fills vertically merged cells.</li>
                 <li>Merges many reports into one workbook with continuous numbering, filters, a statistics sheet and validation for missing IDs, impossible dates and duplicates.</li>
@@ -144,9 +144,9 @@
           <h3>Dev Command Center</h3>
           <p class="p-meta">Personal project, 2026. Developer tooling.</p>
           <p>A local dashboard that shows every git project on my machine in one place, with its GitHub and Vercel status and the state of the system it runs on.</p>
-          <p class="status"><a href="https://github.com/KatoPan625/DevCommandCenter" rel="noopener" aria-label="Dev Command Center source on GitHub">Source on GitHub</a></p>
+          <p class="status"><a class="glass" href="https://github.com/KatoPan625/DevCommandCenter" rel="noopener" aria-label="Dev Command Center source on GitHub">Source on GitHub</a></p>
           <details>
-            <summary>How Dev Command Center is built</summary>
+            <summary class="glass">How Dev Command Center is built</summary>
               <ul class="points">
                 <li>One card per repo: branch, uncommitted changes, ahead/behind, pull requests, issues, CI runs and the latest Vercel deploy, plus my own notes, tags and TODOs.</li>
                 <li>System tab with CPU, RAM and disk, Docker container controls and logs, listening ports and configurable scripts.</li>
@@ -170,10 +170,9 @@
           <p>Building the backend of a network quality map with a four-person team, working with mentors from VNPT NET.</p>
         </li>
         <li>
-          <!-- TODO: add your start year, e.g. "2023 · Present" -->
-          <p class="t-date">Present</p>
+          <!-- TODO: add the years, e.g. <p class="t-date">2023 to 2026</p> -->
           <h3>University of Transport Ho Chi Minh City (UTH)</h3>
-          <p class="t-role">Student, Information Technology</p>
+          <p class="t-role">Previously studied Information Technology</p>
           <p>Coursework in software engineering, databases and computer vision.</p>
         </li>
       </ol>
@@ -197,8 +196,8 @@
       <p class="big">Have a project or a role in mind? Let's talk.</p>
       <a class="btn glass mail" href="mailto:phuocanlai0602@gmail.com">phuocanlai0602@gmail.com</a>
       <ul class="links">
-        <li><a href="https://github.com/KatoPan625" rel="noopener">GitHub</a></li>
-        <li><a href="https://x.com/KatoPa62" rel="noopener">X</a></li>
+        <li><a class="glass" href="https://github.com/KatoPan625" rel="noopener">GitHub</a></li>
+        <li><a class="glass" href="https://x.com/KatoPa62" rel="noopener">X</a></li>
         <!-- TODO: add Facebook and CV when ready
         <li><a href="FACEBOOK_LINK" rel="noopener">Facebook</a></li>
         <li><a href="cv.pdf" download>Download CV</a></li>
