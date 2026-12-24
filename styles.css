@@ -31,6 +31,7 @@
 * { box-sizing: border-box; }
 /* Keeps focused elements clear of the fixed navigation */
 html { scroll-behavior: smooth; scroll-padding: 84px 0; }
+main { overflow-x: clip; } /* full-width scenes are 100vw, which counts the scrollbar too */
 body {
   margin: 0; background: var(--bg); color: var(--ink);
   /* SF Pro on Apple devices, Inter elsewhere */
@@ -89,11 +90,19 @@ a.glass:hover { text-decoration: none; }
 /* Inside the link: the bar clips what sticks out */
 .bar a:focus-visible { outline-offset: -3px; }
 .bar .home { font-weight: 600; }
-.theme {
+.theme, .season {
   position: fixed; z-index: 5; top: 16px; right: 20px; width: 48px; height: 48px;
   display: grid; place-items: center; border: 0; border-radius: 50%; color: var(--ink); cursor: pointer;
 }
-.theme svg { width: 20px; height: 20px; }
+.season { right: 78px; }
+:is(.theme, .season) svg { width: 20px; height: 20px; }
+/* The season button shows the look that is on */
+:root[data-skin="christmas"] .season :not(.christmas, svg),
+:root[data-skin="newyear"] .season :not(.newyear, svg, .newyear *),
+:root:not([data-skin="christmas"], [data-skin="newyear"]) .season :is(.christmas, .newyear) { display: none; }
+/* Snow or petals (season.js): above the hero's field, behind everything you read */
+.fall { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+.fall[hidden] { display: none; }
 
 /* Hero */
 .hero {
@@ -115,7 +124,7 @@ h1 { font-size: clamp(3.5rem, 19vw, 17rem); line-height: 1.12; letter-spacing: -
 /* 3D hex field (field.js): behind the hero text, and as the map in the Network Quality Map card */
 .field { position: absolute; inset: 0; width: 100%; height: 100%; }
 .field[hidden] { display: none; }
-.hero { position: relative; isolation: isolate; }
+.hero { position: relative; }
 .hero .field { z-index: -1; -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); }
 /* Drawn as glass on the canvas (name.js); the text stays for reading and selecting */
 h1.glass-name { color: transparent; }
@@ -181,13 +190,75 @@ details[open] summary::before { rotate: 45deg; }
 .ledger div { display: grid; grid-template-columns: 220px 1fr; gap: 32px; align-items: baseline; padding: 20px 0; border-top: 1px solid var(--rule); }
 .ledger dt { color: var(--muted); }
 .ledger dd { margin: 0; font-size: 1.5rem; font-weight: 600; letter-spacing: -.02em; }
+/* The solids are drawn by scenes.js and say their names under the pointer; without WebGL2 the names show instead */
+.ledger div:has(canvas) { align-items: start; }
+.agents { --solid: clamp(112px, 17vw, 190px); position: relative; max-width: 620px; }
+.agents ul { display: grid; grid-template-columns: repeat(3, 1fr); list-style: none; margin: 0; padding: 0; }
+.agents:has(canvas:not([hidden])) li { position: relative; height: calc(var(--solid) + 40px); }
+.agents:has(canvas:not([hidden])) li span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* still read aloud */
+.agents canvas { inset: 40px 0 auto; height: var(--solid); pointer-events: none; }
+.agents:has(canvas:not([hidden])) li::before {
+  content: attr(data-hi); content: attr(data-hi) / "";
+  position: absolute; top: 0; left: 50%; translate: -50% 0; padding: 7px 14px; border-radius: 16px 16px 16px 4px;
+  background: var(--ink); color: var(--bg); font-size: .875rem; font-weight: 500; line-height: 1.4; letter-spacing: -.01em; white-space: nowrap;
+  opacity: 0; scale: .7; transform-origin: 20% 100%; transition: opacity .15s, scale .4s cubic-bezier(.3, 1.9, .5, 1); pointer-events: none;
+}
+.agents:has(canvas:not([hidden])) li.hello::before { opacity: 1; scale: 1; }
 
-.contact { min-height: 70svh; padding-block: 130px 110px; text-align: center; }
+.contact { position: relative; min-height: 70svh; padding-block: 130px 110px; text-align: center; }
+/* The trees and the snowman (trees.js) stand on both sides of the text, so only where there is room */
+.contact .trees { z-index: -1; inset: auto auto 0 50%; width: 100vw; height: min(520px, 100%); translate: -50% 0; pointer-events: none; }
+@media (max-width: 1179px) { .contact .trees { display: none; } }
 .contact h2 { margin-bottom: 14px; }
 .big { text-wrap: balance; font-size: clamp(1.125rem, 2vw, 1.375rem); color: var(--muted); }
 .mail { margin-top: 34px; max-width: 100%; overflow-wrap: anywhere; }
 .links { display: flex; gap: 12px; justify-content: center; list-style: none; padding: 0; margin: 26px 0 0; }
 .colophon { padding: 24px 24px 48px; text-align: center; font-size: .875rem; color: var(--muted); }
+/* Christmas: the page ends in snow. One drift behind the trees, one in front that they stand in */
+:root[data-skin="christmas"] {
+  --drift: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 22C80 6 170 0 260 5c150 8 250 42 440 43 190 1 300-38 460-44 110-4 200 8 280 24v33H0Z'/%3E%3C/svg%3E");
+  --snow-near: linear-gradient(#fff, #d3dff0 70%, #bccde4);
+  --snow-far: linear-gradient(#a9bcd8, #8ea4c6);
+}
+:root[data-skin="christmas"][data-theme="light"] { --snow-near: linear-gradient(#eef4fc, #d5e2f3 70%, #c3d4ea); --snow-far: linear-gradient(#d3e0f1, #c0d1e8); }
+:root[data-skin="christmas"] .colophon { position: relative; padding-top: 44px; color: #35445a; }
+:root[data-skin="christmas"] :is(.contact, .colophon)::before {
+  content: ""; position: absolute; z-index: -1; inset: -52px 0 0; background: var(--snow-near);
+  -webkit-mask: var(--drift) top / 100% 60px no-repeat, linear-gradient(#000 0 0) 0 59px / 100% 100% no-repeat;
+  mask: var(--drift) top / 100% 60px no-repeat, linear-gradient(#000 0 0) 0 59px / 100% 100% no-repeat;
+}
+:root[data-skin="christmas"] .contact::before { inset: auto auto 0 50%; width: 100vw; height: 84px; translate: -50% 0; scale: -1 1; background: var(--snow-far); }
+/* Lunar New Year: a courtyard of red clay tiles, strewn with petals, that the two pots stand on */
+:root[data-skin="newyear"] {
+  /* repeats every 720px, with room in the middle for the copyright line */
+  --petals: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='150'%3E%3Cellipse cx='327' cy='18' rx='3.6' ry='1.5' fill='%23ff9dbb' transform='rotate(24 327 18)'/%3E%3Cellipse cx='326' cy='21' rx='3.7' ry='1.6' fill='%23ff9dbb' transform='rotate(-11 326 21)'/%3E%3Cellipse cx='141' cy='24' rx='3.8' ry='1.6' fill='%23ff9dbb' transform='rotate(25 141 24)'/%3E%3Cellipse cx='450' cy='28' rx='3.9' ry='1.7' fill='%23ffc93c' transform='rotate(-23 450 28)'/%3E%3Cellipse cx='323' cy='32' rx='4.0' ry='1.7' fill='%23ffc93c' transform='rotate(-24 323 32)'/%3E%3Cellipse cx='387' cy='36' rx='4.2' ry='1.8' fill='%23ff9dbb' transform='rotate(-30 387 36)'/%3E%3Cellipse cx='426' cy='40' rx='4.3' ry='1.9' fill='%23ffc93c' transform='rotate(22 426 40)'/%3E%3Cellipse cx='467' cy='45' rx='4.4' ry='1.9' fill='%23ff9dbb' transform='rotate(-15 467 45)'/%3E%3Cellipse cx='446' cy='50' rx='4.6' ry='2.0' fill='%23ff9dbb' transform='rotate(-27 446 50)'/%3E%3Cellipse cx='144' cy='54' rx='4.7' ry='2.1' fill='%23ffc93c' transform='rotate(-32 144 54)'/%3E%3Cellipse cx='554' cy='59' rx='4.9' ry='2.1' fill='%23ffc93c' transform='rotate(21 554 59)'/%3E%3Cellipse cx='423' cy='64' rx='5.1' ry='2.2' fill='%23ffc93c' transform='rotate(31 423 64)'/%3E%3Cellipse cx='175' cy='69' rx='5.2' ry='2.3' fill='%23ffc93c' transform='rotate(28 175 69)'/%3E%3Cellipse cx='468' cy='75' rx='5.4' ry='2.3' fill='%23ffc93c' transform='rotate(35 468 75)'/%3E%3Cellipse cx='597' cy='80' rx='5.6' ry='2.4' fill='%23ff9dbb' transform='rotate(-3 597 80)'/%3E%3Cellipse cx='231' cy='85' rx='5.7' ry='2.5' fill='%23ffc93c' transform='rotate(30 231 85)'/%3E%3Cellipse cx='213' cy='91' rx='5.9' ry='2.6' fill='%23ffc93c' transform='rotate(-22 213 91)'/%3E%3Cellipse cx='291' cy='96' rx='6.1' ry='2.6' fill='%23ffc93c' transform='rotate(14 291 96)'/%3E%3Cellipse cx='489' cy='102' rx='6.3' ry='2.7' fill='%23ffc93c' transform='rotate(-9 489 102)'/%3E%3Cellipse cx='273' cy='107' rx='6.4' ry='2.8' fill='%23ff9dbb' transform='rotate(15 273 107)'/%3E%3Cellipse cx='304' cy='113' rx='6.6' ry='2.9' fill='%23ff9dbb' transform='rotate(-10 304 113)'/%3E%3Cellipse cx='554' cy='119' rx='6.8' ry='2.9' fill='%23ffc93c' transform='rotate(8 554 119)'/%3E%3Cellipse cx='243' cy='124' rx='7.0' ry='3.0' fill='%23ffc93c' transform='rotate(-20 243 124)'/%3E%3Cellipse cx='106' cy='130' rx='7.2' ry='3.1' fill='%23ff9dbb' transform='rotate(-23 106 130)'/%3E%3Cellipse cx='20' cy='136' rx='7.4' ry='3.2' fill='%23ffc93c' transform='rotate(27 20 136)'/%3E%3Cellipse cx='136' cy='142' rx='7.5' ry='3.3' fill='%23ff9dbb' transform='rotate(-11 136 142)'/%3E%3C/svg%3E");
+  --clay: #7a2f1b; --clay-2: #662413; --grout: #3f160c; --lamp: rgb(255 170 80 / .34);
+}
+:root[data-skin="newyear"][data-theme="light"] { --clay: #b2512f; --clay-2: #a34526; --grout: #8a3a20; --lamp: rgb(255 214 150 / .3); }
+:root[data-skin="newyear"] .colophon { --back: 96px; position: relative; margin-top: calc(var(--back) * -1); padding-top: calc(var(--back) + 34px); overflow: clip; color: #ffeadb; }
+:root[data-skin="newyear"] .colophon::before {
+  content: ""; position: absolute; z-index: -2; inset: 0 -5% auto; height: 560px;
+  transform-origin: 50% 0; transform: perspective(700px) rotateX(66deg);
+  background:
+    linear-gradient(var(--grout) 3px, transparent 0) 0 0 / 60px 60px,
+    linear-gradient(90deg, var(--grout) 3px, transparent 0) 0 0 / 60px 60px,
+    conic-gradient(var(--clay-2) 25%, var(--clay) 0 50%, var(--clay-2) 0 75%, var(--clay) 0) 0 0 / 120px 120px;
+  -webkit-mask: linear-gradient(transparent, #000 25%); mask: linear-gradient(transparent, #000 25%);
+}
+:root[data-skin="newyear"] .colophon::after {
+  content: ""; position: absolute; z-index: -2; inset: 0;
+  background: var(--petals) calc(50% + 360px) 100% repeat-x;
+}
+@media (min-width: 1180px) {
+  /* The pots are at (half the page - 210px) * .48 from each side (trees.js): their shadows and the light around them */
+  :root[data-skin="newyear"] .colophon::after {
+    --pot: calc(24vw - 101px); --shade: radial-gradient(closest-side, rgb(20 4 0 / .6), transparent); --glow: radial-gradient(closest-side, var(--lamp), transparent);
+    background:
+      var(--petals) calc(50% + 360px) 100% repeat-x,
+      var(--shade) calc(var(--pot) - 95px) 52px / 210px 40px no-repeat, var(--shade) right calc(var(--pot) - 115px) top 52px / 210px 40px no-repeat,
+      var(--glow) calc(var(--pot) - 320px) -20px / 640px 200px no-repeat, var(--glow) right calc(var(--pot) - 320px) top -20px / 640px 200px no-repeat;
+  }
+}
 
 /* DocSheet demo: glass pours across a Word table and leaves an Excel sheet behind it.
    Word is blue and Excel is green; the button wears the colour of the format it leads to. */
@@ -356,12 +427,15 @@ html:has(.case[open]) { overflow: hidden; }
 @keyframes wipe { from { clip-path: var(--wipe-from); } to { clip-path: var(--wipe-to); } }
 @keyframes bar { from { transform: translate(var(--bar-from), -20vh); } to { transform: translate(var(--bar-to), -20vh); } }
 
+/* Too narrow for the bar and both buttons in one row */
+@media (min-width: 761px) and (max-width: 860px) { .season { top: 74px; right: 20px; } }
 @media (max-width: 760px) {
   /* Navigation becomes a tab bar within thumb reach */
   .bar { top: auto; bottom: max(14px, env(safe-area-inset-bottom)); }
   .bar .home { display: none; }
   .bar a { min-height: 46px; padding: 0 clamp(5px, 2.3vw, 14px); font-size: .8125rem; }
   .theme { right: 16px; }
+  .season { right: 74px; }
   .section { padding: 60px 20px; }
   h2 { margin-bottom: 28px; }
   .about, .projects { grid-template-columns: 1fr; }
@@ -386,6 +460,8 @@ html:has(.case[open]) { overflow: hidden; }
   .timeline li, .ledger div { grid-template-columns: 1fr; gap: 0; }
   .timeline li > *, .timeline .t-date { grid-column: 1; grid-row: auto; }
   .ledger dd { font-size: 1.25rem; }
+  .ledger .agents { font-size: 1.0625rem; }
+  .agents:has(canvas:not([hidden])) li::before { padding: 6px 10px; font-size: .75rem; }
   .convert { padding: 20px 14px 24px; }
   .pane table { font-size: .75rem; }
   .pane :is(th, td) { padding: 8px 6px; }
@@ -393,6 +469,7 @@ html:has(.case[open]) { overflow: hidden; }
   .pane caption { padding: 12px 8px; font-size: .875rem; }
   .contact { padding-block: 90px 60px; }
   .colophon { padding-bottom: 110px; }
+  :root[data-skin="newyear"] .colophon { --back: 44px; }
 }
 
 @media (max-width: 360px) {

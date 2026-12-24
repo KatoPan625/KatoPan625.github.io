@@ -13,7 +13,14 @@
   <link rel="stylesheet" href="styles.css" />
   <script>
     // Dark unless the visitor chose light. Runs before paint to avoid a flash.
-    try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+    // The seasonal look is Christmas, then Lunar New Year from 1 January 2027, unless the visitor chose one.
+    const seasonNow = new Date() < new Date(2027, 0, 1) ? 'christmas' : 'newyear';
+    document.documentElement.dataset.skin = seasonNow;
+    try {
+      const { dataset } = document.documentElement, t = localStorage.getItem('theme');
+      if (t) dataset.theme = t;
+      dataset.skin = localStorage.getItem('skin') ?? seasonNow;
+    } catch (e) {}
   </script>
 </head>
 <body>
@@ -31,6 +38,13 @@
     </nav>
     <button class="theme glass" type="button" aria-label="Toggle light and dark theme">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor"/></svg>
+    </button>
+    <button class="season glass" type="button" aria-label="Seasonal look">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path class="plain" d="M12 3.5c.9 5.2 3.3 7.6 8.5 8.5-5.2.9-7.6 3.3-8.5 8.5-.9-5.2-3.3-7.6-8.5-8.5 5.2-.9 7.6-3.3 8.5-8.5Z"/>
+        <path class="christmas" d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/>
+        <g class="newyear"><circle cx="12" cy="6.8" r="3.3"/><circle cx="17" cy="10.4" r="3.3"/><circle cx="15.1" cy="16.2" r="3.3"/><circle cx="8.9" cy="16.2" r="3.3"/><circle cx="7" cy="10.4" r="3.3"/></g>
+      </svg>
     </button>
   </header>
 
@@ -282,10 +296,19 @@
       <h2>Toolkit</h2>
       <dl class="ledger">
         <div><dt>Backend</dt><dd>Python, FastAPI, PostgreSQL</dd></div>
-        <div><dt>Frontend</dt><dd>TypeScript, React, Flutter</dd></div>
-        <div><dt>Tools</dt><dd>Git, Docker, Linux</dd></div>
-        <div><dt>AI</dt><dd>Claude Code, Codex, Antigravity</dd></div>
+        <div><dt>Frontend</dt><dd>TypeScript, React, Next.js, Flutter</dd></div>
+        <div><dt>Tools</dt><dd>Git, Docker, GitHub Actions, Linux</dd></div>
         <div><dt>Languages</dt><dd>Vietnamese, English</dd></div>
+        <div>
+          <dt>AI agents</dt>
+          <dd class="agents">
+            <ul>
+              <li data-hi="Hi, I'm Claude Code"><span>Claude Code</span></li>
+              <li data-hi="Hi, I'm Codex"><span>Codex</span></li>
+              <li data-hi="Hi, I'm Antigravity"><span>Antigravity</span></li>
+            </ul>
+          </dd>
+        </div>
       </dl>
     </section>
 
@@ -320,5 +343,7 @@
   <script src="field.js"></script>
   <script src="scenes.js"></script>
   <script src="script.js"></script>
+  <script src="season.js"></script>
+  <script src="trees.js"></script>
 </body>
 </html>
