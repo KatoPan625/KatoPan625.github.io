@@ -1,12 +1,20 @@
 const root = document.documentElement;
 
+// Animates from the page as it is to the page after apply(). `kind` picks the animation in styles.css.
+function change(kind, apply) {
+  if (!document.startViewTransition || stillMotion.matches) { apply(); return Promise.resolve(); }
+  root.dataset.change = kind;
+  const move = document.startViewTransition(apply);
+  move.ready.catch(() => {}); // skipped, for example in a hidden tab: apply() still ran
+  return move.finished.finally(() => { if (root.dataset.change === kind) delete root.dataset.change; });
+}
+
 // Theme toggle: dark by default, remembers the viewer's choice.
 document.querySelector('.theme').addEventListener('click', () => {
   const next = root.dataset.theme === 'light' ? 'dark' : 'light';
   const apply = () => { root.dataset.theme = next; };
   // The wipe itself is in styles.css; without support or with reduced motion the theme just switches.
-  if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(apply);
-  else apply();
+  change('theme', apply);
   try { localStorage.setItem('theme', next); } catch (e) { /* storage blocked: theme lasts this visit only */ }
 });
 
@@ -31,6 +39,55 @@ tabs.forEach((tab) => tab.addEventListener('click', () => {
   tabs.forEach((t) => t.setAttribute('aria-pressed', t === tab));
   convert.querySelectorAll('[data-sheet]').forEach((body) => { body.hidden = body.dataset.sheet !== tab.dataset.open; });
 }));
+
+// "How it is built" grows the card into a page of its own, with an address you can share.
+// The card itself moves into the dialog, so nothing is written twice. Without scripts the details open in place.
+const page = document.querySelector('.case');
+const gap = Object.assign(document.createElement('div'), { className: 'project' });
+let opened = null;
+function swap(card) {
+  if (opened) {
+    page.close();
+    gap.replaceWith(opened);
+    opened.querySelector('details').open = false;
+  }
+  if (card) {
+    gap.style.height = `${card.offsetHeight}px`;
+    card.replaceWith(gap);
+    page.append(card);
+    card.querySelector('details').open = true;
+    page.setAttribute('aria-label', `${card.querySelector('h3').textContent} details`);
+    page.showModal();
+    page.scrollTop = 0;
+  }
+  opened = card;
+}
+async function showCase(card, animate = true) {
+  if (card === opened) return;
+  const moving = card || opened, art = moving.firstElementChild, back = card ? null : moving.querySelector('summary');
+  const apply = () => { swap(card); back?.focus({ preventScroll: true }); };
+  if (!animate) { apply(); return; }
+  moving.style.viewTransitionName = 'case';
+  art.style.viewTransitionName = 'case-art';
+  await change('case', apply);
+  moving.style.viewTransitionName = art.style.viewTransitionName = '';
+}
+const wanted = () => document.querySelector(`.project[id="${CSS.escape(location.hash.slice(1))}"]`);
+document.querySelectorAll('.project summary').forEach((summary) => summary.addEventListener('click', (e) => {
+  e.preventDefault();
+  const card = summary.closest('.project');
+  history.pushState({ inside: true }, '', `#${card.id}`);
+  showCase(card);
+}));
+function leave() {
+  if (history.state?.inside) { history.back(); return; } // popstate closes it
+  history.replaceState(null, '', location.pathname);
+  showCase(null);
+}
+page.querySelector('.close').addEventListener('click', leave);
+page.addEventListener('cancel', (e) => { e.preventDefault(); leave(); });
+addEventListener('popstate', () => showCase(wanted()));
+if (wanted()) showCase(wanted(), false);
 
 // Mark the section in view in the navigation, and move the drop of glass there.
 const drop = document.querySelector('.drop');
