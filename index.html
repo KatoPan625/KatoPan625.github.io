@@ -5,53 +5,51 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Phước An (Pan) · Backend & Web Developer</title>
   <meta name="description" content="Phước An (Pan), IT student at UTH. Backend services and APIs, web and mobile apps." />
-  <meta name="color-scheme" content="dark light" />
+  <meta name="color-scheme" content="dark" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script>
-    // Apply saved theme before paint to avoid a flash.
+    // Dark unless the visitor chose light. Runs before paint to avoid a flash.
     try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="nav">
-    <a class="monogram" href="#top" aria-label="Back to top">PA</a>
-    <nav aria-label="Sections">
+  <header>
+    <nav class="bar glass" aria-label="Sections">
+      <a class="home" href="#top">Pan</a>
       <a href="#about">About</a>
       <a href="#work">Work</a>
       <a href="#experience">Experience</a>
       <a href="#toolkit">Toolkit</a>
       <a href="#contact">Contact</a>
     </nav>
-    <button class="theme" type="button" aria-label="Toggle light and dark theme">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"/></svg>
+    <button class="theme glass" type="button" aria-label="Toggle light and dark theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor"/></svg>
     </button>
   </header>
 
   <main id="main">
     <!-- Hero -->
     <section class="hero" id="top">
-      <p class="eyebrow">Portfolio · MMXXVI</p>
-      <h1 class="name"><span class="engrave" data-text="Phước An">Phước An</span></h1>
-      <p class="aka">known simply as Pan</p>
-      <div class="ornament" aria-hidden="true"><span></span><i></i><span></span></div>
+      <h1>Phước An</h1>
       <p class="lead">IT student at UTH. I design backend services and APIs, the infrastructure they run on, and web and mobile apps that are calm to use and easy to maintain.</p>
       <div class="cta">
         <a class="btn primary" href="#work">View selected work</a>
-        <a class="btn" href="#contact">Get in touch</a>
+        <a class="btn glass" href="#contact">Get in touch</a>
       </div>
+      <div class="lens" aria-hidden="true"></div>
     </section>
 
     <!-- About -->
-    <section id="about" class="section reveal">
-      <header class="section-head"><span class="num">I.</span><h2>About</h2></header>
+    <section id="about" class="section">
+      <h2>About</h2>
       <div class="about">
-        <blockquote>“Good software, like good typography, should get out of the way.”</blockquote>
+        <p class="statement">Good software, like good typography, should get out of the way.</p>
         <div>
           <p>I'm <strong>Phước An</strong>, though most people simply call me <strong>Pan</strong>. I study Information Technology at the University of Transport Ho Chi Minh City (UTH).</p>
           <p>Most of my work sits on the backend: database schemas, REST APIs and the services behind them. On the front, I build web apps with React and Next.js and mobile apps with Flutter. I also work on networking and cloud infrastructure, with four Google Cloud skill badges in secure networking, load balancing, app development and ML data preparation. I also enjoy classical computer vision coursework, from contrast enhancement to corner detection.</p>
@@ -60,97 +58,113 @@
     </section>
 
     <!-- Work -->
-    <section id="work" class="section reveal">
-      <header class="section-head"><span class="num">II.</span><h2>Selected Work</h2></header>
-
+    <section id="work" class="section">
+      <h2>Selected work</h2>
+      <div class="projects">
       <article class="project">
-        <div class="p-index">01</div>
+        <svg class="art" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1000" height="420" fill="#0a3d2e"/><path d="M380 60h240v400H380z" fill="#f5f5f7"/><rect x="440" y="92" width="120" height="14" rx="4" fill="#1d1d1f"/><rect x="410" y="138" width="92" height="9" rx="4" fill="#d2d2d7"/><rect x="556" y="138" width="34" height="9" rx="4" fill="#d2d2d7"/><rect x="410" y="174" width="70" height="9" rx="4" fill="#d2d2d7"/><rect x="556" y="174" width="34" height="9" rx="4" fill="#d2d2d7"/><rect x="410" y="210" width="104" height="9" rx="4" fill="#d2d2d7"/><rect x="556" y="210" width="34" height="9" rx="4" fill="#d2d2d7"/><rect x="410" y="246" width="84" height="9" rx="4" fill="#d2d2d7"/><rect x="556" y="246" width="34" height="9" rx="4" fill="#d2d2d7"/><rect x="410" y="300" width="60" height="16" rx="4" fill="#1d1d1f"/><rect x="520" y="300" width="70" height="16" rx="4" fill="#1d1d1f"/><rect x="396" y="284" width="208" height="48" rx="12" fill="none" stroke="#30d158" stroke-width="5"/><rect x="410" y="362" width="180" height="9" rx="4" fill="#d2d2d7"/></svg>
         <div class="p-body">
-          <p class="p-meta">2026 · Backend, networking &amp; cloud · Personal project</p>
           <h3>ReceiptLens</h3>
+          <p class="p-meta">Personal project, 2026. Backend, networking and cloud.</p>
           <p>Snap a receipt and it reads the merchant, date and total, then adds it to your monthly spending. A self-hosted, zero-cost rebuild of the Google Cloud patterns behind my Skills Boost badges: secure networking, load balancing, event-driven processing and ML-based OCR.</p>
-          <ul class="points">
-            <li>Three isolated Docker networks with an Internet-less data tier; one TLS entry point behind Nginx with ModSecurity and the OWASP Core Rule Set.</li>
-            <li>HAProxy across API replicas with a metrics-driven autoscaler: 9,074 requests at 80 req/s, 0 errors, p95 10.72 ms.</li>
-            <li>FastAPI and PostgreSQL, images in S3-compatible storage, RabbitMQ with dead-lettering, and a PaddleOCR worker for Vietnamese receipts.</li>
-            <li>Flutter client for Android and the web, Prometheus and Grafana, CI with a Trivy gate, and a one-command Ansible rebuild on an empty Ubuntu server.</li>
-          </ul>
-          <ul class="chips"><li>FastAPI</li><li>PostgreSQL</li><li>Docker</li><li>RabbitMQ</li><li>HAProxy</li><li>Ansible</li><li>Flutter</li></ul>
-          <p class="status"><a href="https://github.com/KatoPan625/receiptlens" rel="noopener">Source on GitHub</a></p>
+          <p class="status"><a href="https://github.com/KatoPan625/receiptlens" rel="noopener" aria-label="ReceiptLens source on GitHub">Source on GitHub</a></p>
+          <details>
+            <summary>How ReceiptLens is built</summary>
+              <ul class="points">
+                <li>Three isolated Docker networks with an Internet-less data tier; one TLS entry point behind Nginx with ModSecurity and the OWASP Core Rule Set.</li>
+                <li>HAProxy across API replicas with a metrics-driven autoscaler: 9,074 requests at 80 req/s, 0 errors, p95 10.72 ms.</li>
+                <li>FastAPI and PostgreSQL, images in S3-compatible storage, RabbitMQ with dead-lettering, and a PaddleOCR worker for Vietnamese receipts.</li>
+                <li>Flutter client for Android and the web, Prometheus and Grafana, CI with a Trivy gate, and a one-command Ansible rebuild on an empty Ubuntu server.</li>
+              </ul>
+              <p class="stack">FastAPI, PostgreSQL, Docker, RabbitMQ, HAProxy, Ansible, Flutter</p>
+          </details>
         </div>
       </article>
 
       <article class="project">
-        <div class="p-index">02</div>
+        <svg class="art" viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="340" fill="#0b2545"/><polygon points="20,52 56,31 56,-11 20,-32 -16,-11 -16,31" fill="#30d158"/><polygon points="98,52 134,31 134,-11 98,-32 62,-11 62,31" fill="#30d158"/><polygon points="176,52 212,31 212,-11 176,-32 140,-11 140,31" fill="#30d158"/><polygon points="254,52 290,31 290,-11 254,-32 218,-11 218,31" fill="#30d158"/><polygon points="332,52 368,31 368,-11 332,-32 296,-11 296,31" fill="#ffd60a"/><polygon points="410,52 446,31 446,-11 410,-32 374,-11 374,31" fill="#ffd60a"/><polygon points="488,52 524,31 524,-11 488,-32 452,-11 452,31" fill="#30d158"/><polygon points="566,52 602,31 602,-11 566,-32 530,-11 530,31" fill="#30d158"/><polygon points="59,120 95,99 95,57 59,36 23,57 23,99" fill="#30d158"/><polygon points="137,120 173,99 173,57 137,36 101,57 101,99" fill="#30d158"/><polygon points="215,120 251,99 251,57 215,36 179,57 179,99" fill="#30d158"/><polygon points="293,120 329,99 329,57 293,36 257,57 257,99" fill="#ffd60a"/><polygon points="371,120 407,99 407,57 371,36 335,57 335,99" fill="#ff9f0a"/><polygon points="449,120 485,99 485,57 449,36 413,57 413,99" fill="#ffd60a"/><polygon points="527,120 563,99 563,57 527,36 491,57 491,99" fill="#30d158"/><polygon points="605,120 641,99 641,57 605,36 569,57 569,99" fill="#30d158"/><polygon points="20,188 56,167 56,125 20,104 -16,125 -16,167" fill="#30d158"/><polygon points="98,188 134,167 134,125 98,104 62,125 62,167" fill="#30d158"/><polygon points="176,188 212,167 212,125 176,104 140,125 140,167" fill="#ffd60a"/><polygon points="254,188 290,167 290,125 254,104 218,125 218,167" fill="#ff9f0a"/><polygon points="332,188 368,167 368,125 332,104 296,125 296,167" fill="#ff453a"/><polygon points="410,188 446,167 446,125 410,104 374,125 374,167" fill="#ffd60a"/><polygon points="488,188 524,167 524,125 488,104 452,125 452,167" fill="#30d158"/><polygon points="566,188 602,167 602,125 566,104 530,125 530,167" fill="#30d158"/><polygon points="59,256 95,235 95,193 59,172 23,193 23,235" fill="#30d158"/><polygon points="137,256 173,235 173,193 137,172 101,193 101,235" fill="#30d158"/><polygon points="215,256 251,235 251,193 215,172 179,193 179,235" fill="#30d158"/><polygon points="293,256 329,235 329,193 293,172 257,193 257,235" fill="#ffd60a"/><polygon points="371,256 407,235 407,193 371,172 335,193 335,235" fill="#ffd60a"/><polygon points="449,256 485,235 485,193 449,172 413,193 413,235" fill="#30d158"/><polygon points="527,256 563,235 563,193 527,172 491,193 491,235" fill="#30d158"/><polygon points="605,256 641,235 641,193 605,172 569,193 569,235" fill="#30d158"/><polygon points="20,324 56,303 56,261 20,240 -16,261 -16,303" fill="#30d158"/><polygon points="98,324 134,303 134,261 98,240 62,261 62,303" fill="#30d158"/><polygon points="176,324 212,303 212,261 176,240 140,261 140,303" fill="#30d158"/><polygon points="254,324 290,303 290,261 254,240 218,261 218,303" fill="#30d158"/><polygon points="332,324 368,303 368,261 332,240 296,261 296,303" fill="#ffd60a"/><polygon points="410,324 446,303 446,261 410,240 374,261 374,303" fill="#30d158"/><polygon points="488,324 524,303 524,261 488,240 452,261 452,303" fill="#30d158"/><polygon points="566,324 602,303 602,261 566,240 530,261 530,303" fill="#30d158"/><polygon points="59,392 95,371 95,329 59,308 23,329 23,371" fill="#30d158"/><polygon points="137,392 173,371 173,329 137,308 101,329 101,371" fill="#ffd60a"/><polygon points="215,392 251,371 251,329 215,308 179,329 179,371" fill="#30d158"/><polygon points="293,392 329,371 329,329 293,308 257,329 257,371" fill="#30d158"/><polygon points="371,392 407,371 407,329 371,308 335,329 335,371" fill="#30d158"/><polygon points="449,392 485,371 485,329 449,308 413,329 413,371" fill="#30d158"/><polygon points="527,392 563,371 563,329 527,308 491,329 491,371" fill="#30d158"/><polygon points="605,392 641,371 641,329 605,308 569,329 569,371" fill="#30d158"/></svg>
         <div class="p-body">
-          <p class="p-meta">2026 · Backend &amp; API · Team of 4 · UTH × VNPT NET</p>
           <h3>Network Quality Map</h3>
+          <p class="p-meta">UTH × VNPT NET, team of 4, 2026. Backend and API.</p>
           <p>A web map that shows 4G mobile network quality by region, built during the UTH × VNPT NET enterprise semester. KPIs are computed per cell and rolled up to provinces and wards with traffic-weighted averages.</p>
-          <ul class="points">
-            <li>Built the FastAPI backend on PostgreSQL 17 with PostGIS, and wrote the API contract for the map frontend.</li>
-            <li>Covers 34 provinces and 168 wards of Ho Chi Minh City, hourly over 30 days, on clearly labelled simulated data.</li>
-            <li>Only aggregated figures are exposed; no station coordinates or subscriber data.</li>
-          </ul>
-          <ul class="chips"><li>FastAPI</li><li>PostgreSQL</li><li>PostGIS</li><li>Python</li></ul>
           <p class="status">Private repository</p>
+          <details>
+            <summary>How Network Quality Map is built</summary>
+              <ul class="points">
+                <li>Built the FastAPI backend on PostgreSQL 17 with PostGIS, and wrote the API contract for the map frontend.</li>
+                <li>Covers 34 provinces and 168 wards of Ho Chi Minh City, hourly over 30 days, on clearly labelled simulated data.</li>
+                <li>Only aggregated figures are exposed; no station coordinates or subscriber data.</li>
+              </ul>
+              <p class="stack">FastAPI, PostgreSQL, PostGIS, Python</p>
+          </details>
         </div>
       </article>
 
       <article class="project">
-        <div class="p-index">03</div>
+        <svg class="art" viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="340" fill="#3a1d6e"/><rect x="66" y="50" width="148" height="320" rx="18" fill="#ffffff" fill-opacity=".14"/><rect x="78" y="64" width="124" height="60" rx="11" fill="#f5f5f7"/><circle cx="96" cy="84" r="6" fill="#ff9f0a"/><rect x="110" y="80" width="66" height="8" rx="4" fill="#86868b"/><rect x="90" y="102" width="88" height="7" rx="4" fill="#d2d2d7"/><rect x="78" y="136" width="124" height="60" rx="11" fill="#f5f5f7"/><circle cx="96" cy="156" r="6" fill="#ff9f0a"/><rect x="110" y="152" width="66" height="8" rx="4" fill="#86868b"/><rect x="90" y="174" width="88" height="7" rx="4" fill="#d2d2d7"/><rect x="78" y="208" width="124" height="60" rx="11" fill="#f5f5f7"/><circle cx="96" cy="228" r="6" fill="#ff9f0a"/><rect x="110" y="224" width="66" height="8" rx="4" fill="#86868b"/><rect x="90" y="246" width="88" height="7" rx="4" fill="#d2d2d7"/><rect x="226" y="50" width="148" height="320" rx="18" fill="#ffffff" fill-opacity=".14"/><rect x="238" y="64" width="124" height="60" rx="11" fill="#f5f5f7"/><circle cx="256" cy="84" r="6" fill="#0a84ff"/><rect x="270" y="80" width="66" height="8" rx="4" fill="#86868b"/><rect x="250" y="102" width="88" height="7" rx="4" fill="#d2d2d7"/><rect x="238" y="136" width="124" height="60" rx="11" fill="#f5f5f7"/><circle cx="256" cy="156" r="6" fill="#0a84ff"/><rect x="270" y="152" width="66" height="8" rx="4" fill="#86868b"/><rect x="250" y="174" width="88" height="7" rx="4" fill="#d2d2d7"/><rect x="386" y="50" width="148" height="320" rx="18" fill="#ffffff" fill-opacity=".14"/><rect x="398" y="64" width="124" height="60" rx="11" fill="#f5f5f7"/><circle cx="416" cy="84" r="6" fill="#30d158"/><rect x="430" y="80" width="66" height="8" rx="4" fill="#86868b"/><rect x="410" y="102" width="88" height="7" rx="4" fill="#d2d2d7"/><rect x="398" y="136" width="124" height="60" rx="11" fill="#f5f5f7"/><circle cx="416" cy="156" r="6" fill="#30d158"/><rect x="430" y="152" width="66" height="8" rx="4" fill="#86868b"/><rect x="410" y="174" width="88" height="7" rx="4" fill="#d2d2d7"/><rect x="398" y="208" width="124" height="60" rx="11" fill="#f5f5f7"/><circle cx="416" cy="228" r="6" fill="#30d158"/><rect x="430" y="224" width="66" height="8" rx="4" fill="#86868b"/><rect x="410" y="246" width="88" height="7" rx="4" fill="#d2d2d7"/><rect x="398" y="280" width="124" height="60" rx="11" fill="#f5f5f7"/><circle cx="416" cy="300" r="6" fill="#30d158"/><rect x="430" y="296" width="66" height="8" rx="4" fill="#86868b"/><rect x="410" y="318" width="88" height="7" rx="4" fill="#d2d2d7"/></svg>
         <div class="p-body">
-          <p class="p-meta">2026 · Full stack · Personal project</p>
           <h3>Student OS</h3>
+          <p class="p-meta">Personal project, 2026. Full stack.</p>
           <p>A personal study dashboard: subjects, assignments on a To do / Doing / Done board, and a calendar of classes and deadlines in Vietnam time.</p>
-          <ul class="points">
-            <li>Email and password sign-in with Supabase Auth, data in Postgres.</li>
-            <li>A Gemini study assistant that adds deadlines and classes from plain sentences, with per-account rate limits.</li>
-            <li>Built on the Next.js App Router with TypeScript, deployable to Vercel.</li>
-          </ul>
-          <ul class="chips"><li>Next.js</li><li>TypeScript</li><li>Supabase</li><li>Gemini</li></ul>
           <p class="status">Private repository</p>
+          <details>
+            <summary>How Student OS is built</summary>
+              <ul class="points">
+                <li>Email and password sign-in with Supabase Auth, data in Postgres.</li>
+                <li>A Gemini study assistant that adds deadlines and classes from plain sentences, with per-account rate limits.</li>
+                <li>Built on the Next.js App Router with TypeScript, deployable to Vercel.</li>
+              </ul>
+              <p class="stack">Next.js, TypeScript, Supabase, Gemini</p>
+          </details>
         </div>
       </article>
 
       <article class="project">
-        <div class="p-index">04</div>
+        <svg class="art" viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="340" fill="#0f5132"/><rect x="90" y="50" width="420" height="320" rx="16" fill="#f5f5f7"/><path d="M90 66a16 16 0 0 1 16-16h388a16 16 0 0 1 16 16v26H90z" fill="#30d158"/><path d="M90 134h420M90 176h420M90 218h420M90 260h420M90 302h420M160 92v260M330 92v260M420 92v260" stroke="#d2d2d7" stroke-width="2"/><rect x="106" y="109" width="34" height="8" rx="4" fill="#86868b"/><rect x="176" y="109" width="120" height="8" rx="4" fill="#86868b"/><rect x="346" y="109" width="52" height="8" rx="4" fill="#d2d2d7"/><rect x="436" y="109" width="48" height="8" rx="4" fill="#d2d2d7"/><rect x="106" y="151" width="34" height="8" rx="4" fill="#86868b"/><rect x="176" y="151" width="96" height="8" rx="4" fill="#86868b"/><rect x="346" y="151" width="52" height="8" rx="4" fill="#d2d2d7"/><rect x="436" y="151" width="48" height="8" rx="4" fill="#d2d2d7"/><rect x="106" y="193" width="34" height="8" rx="4" fill="#86868b"/><rect x="176" y="193" width="132" height="8" rx="4" fill="#86868b"/><rect x="346" y="193" width="52" height="8" rx="4" fill="#d2d2d7"/><rect x="436" y="193" width="48" height="8" rx="4" fill="#d2d2d7"/><rect x="106" y="235" width="34" height="8" rx="4" fill="#86868b"/><rect x="176" y="235" width="84" height="8" rx="4" fill="#86868b"/><rect x="346" y="235" width="52" height="8" rx="4" fill="#d2d2d7"/><rect x="436" y="235" width="48" height="8" rx="4" fill="#d2d2d7"/><rect x="106" y="277" width="34" height="8" rx="4" fill="#86868b"/><rect x="176" y="277" width="110" height="8" rx="4" fill="#86868b"/><rect x="346" y="277" width="52" height="8" rx="4" fill="#d2d2d7"/><rect x="436" y="277" width="48" height="8" rx="4" fill="#d2d2d7"/><rect x="106" y="319" width="34" height="8" rx="4" fill="#86868b"/><rect x="176" y="319" width="124" height="8" rx="4" fill="#86868b"/><rect x="346" y="319" width="52" height="8" rx="4" fill="#d2d2d7"/><rect x="436" y="319" width="48" height="8" rx="4" fill="#d2d2d7"/></svg>
         <div class="p-body">
-          <p class="p-meta">2026 · Web app · Personal project</p>
           <h3>DocSheet</h3>
+          <p class="p-meta">Personal project, 2026. Web app.</p>
           <p>Turns the tables in Word reports into Excel workbooks or Google Sheets, one sheet per section. Files are processed entirely in the browser and never uploaded to a server.</p>
-          <ul class="points">
-            <li>Parses .docx directly: splits sections by Roman-numeral headings, merged header rows or numbered bold paragraphs, and fills vertically merged cells.</li>
-            <li>Merges many reports into one workbook with continuous numbering, filters, a statistics sheet and validation for missing IDs, impossible dates and duplicates.</li>
-            <li>Pushes results to Google Sheets with the narrow drive.file OAuth scope; deployed on Vercel.</li>
-          </ul>
-          <ul class="chips"><li>TypeScript</li><li>React</li><li>Vite</li><li>ExcelJS</li><li>Google Sheets API</li><li>Vitest</li></ul>
-          <p class="status"><a href="https://github.com/KatoPan625/docsheet" rel="noopener">Source on GitHub</a> · <a href="https://docsheet-vn.vercel.app" rel="noopener">Live site</a></p>
+          <p class="status"><a href="https://github.com/KatoPan625/docsheet" rel="noopener" aria-label="DocSheet source on GitHub">Source on GitHub</a> <a href="https://docsheet-vn.vercel.app" rel="noopener" aria-label="DocSheet live site">Live site</a></p>
+          <details>
+            <summary>How DocSheet is built</summary>
+              <ul class="points">
+                <li>Parses .docx directly: splits sections by Roman-numeral headings, merged header rows or numbered bold paragraphs, and fills vertically merged cells.</li>
+                <li>Merges many reports into one workbook with continuous numbering, filters, a statistics sheet and validation for missing IDs, impossible dates and duplicates.</li>
+                <li>Pushes results to Google Sheets with the narrow drive.file OAuth scope; deployed on Vercel.</li>
+              </ul>
+              <p class="stack">TypeScript, React, Vite, ExcelJS, Google Sheets API, Vitest</p>
+          </details>
         </div>
       </article>
 
       <article class="project">
-        <div class="p-index">05</div>
+        <svg class="art" viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="340" fill="#2c2c2e"/><rect x="60" y="46" width="234" height="92" rx="18" fill="#48484a"/><circle cx="86" cy="76" r="7" fill="#30d158"/><rect x="104" y="71" width="110" height="10" rx="4" fill="#f5f5f7"/><rect x="80" y="104" width="70" height="8" rx="4" fill="#98989d"/><rect x="160" y="104" width="44" height="8" rx="4" fill="#98989d"/><rect x="306" y="46" width="234" height="92" rx="18" fill="#48484a"/><circle cx="332" cy="76" r="7" fill="#30d158"/><rect x="350" y="71" width="110" height="10" rx="4" fill="#f5f5f7"/><rect x="326" y="104" width="70" height="8" rx="4" fill="#98989d"/><rect x="406" y="104" width="44" height="8" rx="4" fill="#98989d"/><rect x="60" y="150" width="234" height="92" rx="18" fill="#48484a"/><circle cx="86" cy="180" r="7" fill="#ff9f0a"/><rect x="104" y="175" width="110" height="10" rx="4" fill="#f5f5f7"/><rect x="80" y="208" width="70" height="8" rx="4" fill="#98989d"/><rect x="160" y="208" width="44" height="8" rx="4" fill="#98989d"/><rect x="306" y="150" width="234" height="92" rx="18" fill="#48484a"/><circle cx="332" cy="180" r="7" fill="#30d158"/><rect x="350" y="175" width="110" height="10" rx="4" fill="#f5f5f7"/><rect x="326" y="208" width="70" height="8" rx="4" fill="#98989d"/><rect x="406" y="208" width="44" height="8" rx="4" fill="#98989d"/><rect x="60" y="254" width="234" height="92" rx="18" fill="#48484a"/><circle cx="86" cy="284" r="7" fill="#ff453a"/><rect x="104" y="279" width="110" height="10" rx="4" fill="#f5f5f7"/><rect x="80" y="312" width="70" height="8" rx="4" fill="#98989d"/><rect x="160" y="312" width="44" height="8" rx="4" fill="#98989d"/><rect x="306" y="254" width="234" height="92" rx="18" fill="#48484a"/><circle cx="332" cy="284" r="7" fill="#30d158"/><rect x="350" y="279" width="110" height="10" rx="4" fill="#f5f5f7"/><rect x="326" y="312" width="70" height="8" rx="4" fill="#98989d"/><rect x="406" y="312" width="44" height="8" rx="4" fill="#98989d"/></svg>
         <div class="p-body">
-          <p class="p-meta">2026 · Developer tooling · Personal project</p>
           <h3>Dev Command Center</h3>
+          <p class="p-meta">Personal project, 2026. Developer tooling.</p>
           <p>A local dashboard that shows every git project on my machine in one place, with its GitHub and Vercel status and the state of the system it runs on.</p>
-          <ul class="points">
-            <li>One card per repo: branch, uncommitted changes, ahead/behind, pull requests, issues, CI runs and the latest Vercel deploy, plus my own notes, tags and TODOs.</li>
-            <li>System tab with CPU, RAM and disk, Docker container controls and logs, listening ports and configurable scripts.</li>
-            <li>Listens on 127.0.0.1 only and issues a new access token on every start; tested with pytest.</li>
-          </ul>
-          <ul class="chips"><li>Python</li><li>FastAPI</li><li>JavaScript</li><li>Docker</li><li>pytest</li></ul>
-          <p class="status"><a href="https://github.com/KatoPan625/DevCommandCenter" rel="noopener">Source on GitHub</a></p>
+          <p class="status"><a href="https://github.com/KatoPan625/DevCommandCenter" rel="noopener" aria-label="Dev Command Center source on GitHub">Source on GitHub</a></p>
+          <details>
+            <summary>How Dev Command Center is built</summary>
+              <ul class="points">
+                <li>One card per repo: branch, uncommitted changes, ahead/behind, pull requests, issues, CI runs and the latest Vercel deploy, plus my own notes, tags and TODOs.</li>
+                <li>System tab with CPU, RAM and disk, Docker container controls and logs, listening ports and configurable scripts.</li>
+                <li>Listens on 127.0.0.1 only and issues a new access token on every start; tested with pytest.</li>
+              </ul>
+              <p class="stack">Python, FastAPI, JavaScript, Docker, pytest</p>
+          </details>
         </div>
       </article>
+      </div>
     </section>
 
     <!-- Experience -->
-    <section id="experience" class="section reveal">
-      <header class="section-head"><span class="num">III.</span><h2>Experience &amp; Education</h2></header>
+    <section id="experience" class="section">
+      <h2>Experience and education</h2>
       <ol class="timeline">
         <li>
-          <p class="t-date">2026 · Present</p>
+          <p class="t-date">2026 to present</p>
           <h3>Enterprise Semester, UTH × VNPT NET</h3>
           <p class="t-role">Backend &amp; API</p>
           <p>Building the backend of a network quality map with a four-person team, working with mentors from VNPT NET.</p>
@@ -166,22 +180,22 @@
     </section>
 
     <!-- Toolkit -->
-    <section id="toolkit" class="section reveal">
-      <header class="section-head"><span class="num">IV.</span><h2>Toolkit</h2></header>
+    <section id="toolkit" class="section">
+      <h2>Toolkit</h2>
       <dl class="ledger">
-        <div><dt>Backend</dt><dd>Python · FastAPI · PostgreSQL</dd></div>
-        <div><dt>Frontend</dt><dd>TypeScript · React · Flutter</dd></div>
-        <div><dt>Tools</dt><dd>Git · Docker · Linux</dd></div>
-        <div><dt>AI</dt><dd>Claude Code · Gemini API</dd></div>
-        <div><dt>Languages</dt><dd>Vietnamese · English</dd></div>
+        <div><dt>Backend</dt><dd>Python, FastAPI, PostgreSQL</dd></div>
+        <div><dt>Frontend</dt><dd>TypeScript, React, Flutter</dd></div>
+        <div><dt>Tools</dt><dd>Git, Docker, Linux</dd></div>
+        <div><dt>AI</dt><dd>Claude Code, Gemini API</dd></div>
+        <div><dt>Languages</dt><dd>Vietnamese, English</dd></div>
       </dl>
     </section>
 
     <!-- Contact -->
-    <section id="contact" class="section contact reveal">
-      <header class="section-head"><span class="num">V.</span><h2>Contact</h2></header>
-      <p class="big">Have a project or a role in mind?<br /><em>Let's talk.</em></p>
-      <a class="mail" href="mailto:phuocanlai0602@gmail.com">phuocanlai0602@gmail.com</a>
+    <section id="contact" class="section contact">
+      <h2>Contact</h2>
+      <p class="big">Have a project or a role in mind? Let's talk.</p>
+      <a class="btn glass mail" href="mailto:phuocanlai0602@gmail.com">phuocanlai0602@gmail.com</a>
       <ul class="links">
         <li><a href="https://github.com/KatoPan625" rel="noopener">GitHub</a></li>
         <li><a href="https://x.com/KatoPa62" rel="noopener">X</a></li>
@@ -194,8 +208,7 @@
   </main>
 
   <footer class="colophon">
-    <div class="ornament" aria-hidden="true"><span></span><i></i><span></span></div>
-    <p>© <span id="year">2026</span> Phước An · Set in Cormorant Garamond &amp; Inter</p>
+    <p>© <span id="year">2026</span> Phước An</p>
   </footer>
 
   <script src="script.js"></script>
