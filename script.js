@@ -1,22 +1,39 @@
 const root = document.documentElement;
-
-// Animates from the page as it is to the page after apply(). `kind` picks the animation in styles.css.
-function change(kind, apply) {
-  if (!document.startViewTransition || stillMotion.matches) { apply(); return Promise.resolve(); }
-  root.dataset.change = kind;
-  const move = document.startViewTransition(apply);
-  move.ready.catch(() => {}); // skipped, for example in a hidden tab: apply() still ran
-  return move.finished.finally(() => { if (root.dataset.change === kind) delete root.dataset.change; });
-}
-
-// Theme toggle: dark by default, remembers the viewer's choice.
-document.querySelector('.theme').addEventListener('click', () => {
+const theme = document.querySelector('.theme');
+function updateTheme() {
+  lightMarket();
   const next = root.dataset.theme === 'light' ? 'dark' : 'light';
-  const apply = () => { root.dataset.theme = next; };
-  // The wipe itself is in styles.css; without support or with reduced motion the theme just switches.
-  change('theme', apply);
-  try { localStorage.setItem('theme', next); } catch (e) { /* storage blocked: theme lasts this visit only */ }
+  theme.title = 'Switch to '+next+' theme' + (next===automatic ? ' and follow Vietnam time' : '');
+  theme.setAttribute('aria-label', theme.title);
+}
+theme.addEventListener('click', () => {
+  const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+  preference = next===automatic ? null : next;
+  updateTheme();
+  try {
+    if (preference) localStorage.setItem('theme',preference);
+    else localStorage.removeItem('theme');
+  } catch {}
 });
+updateTheme();
+
+// Vietnam's hour changes on the UTC hour. No polling between boundaries.
+if (!fixedHour) {
+  let alarm, visible=false;
+  const modal=document.querySelector('.case');
+  function sync() {
+    clearTimeout(alarm);
+    if (document.hidden || !visible || modal.open) return;
+    updateTheme();
+    alarm=setTimeout(sync,3600000-Date.now()%3600000+50);
+  }
+  new IntersectionObserver(entries=>{
+    visible=entries.at(-1).isIntersecting;
+    sync();
+  }).observe(document.querySelector('.market'));
+  document.addEventListener('visibilitychange',sync);
+  new MutationObserver(sync).observe(modal,{attributeFilter:['open']});
+}
 
 document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -31,7 +48,7 @@ convertButton.addEventListener('click', () => {
   convert.querySelector('.sheet').inert = !toExcel;
   convertButton.textContent = toExcel ? 'Back to Word' : 'Convert to Excel';
   convert.querySelector('[role="status"]').textContent = toExcel
-    ? 'One sheet per section, merged cells filled in, two problems flagged.'
+    ? 'Sample workbook. One sheet per section, merged cells filled in, two problems flagged.'
     : 'A sample Word report: merged cells, two sections in one table.';
 });
 const tabs = convert.querySelectorAll('.tabs button');
@@ -40,141 +57,136 @@ tabs.forEach((tab) => tab.addEventListener('click', () => {
   convert.querySelectorAll('[data-sheet]').forEach((body) => { body.hidden = body.dataset.sheet !== tab.dataset.open; });
 }));
 
-// "How it is built" grows the card into a page of its own, with an address you can share.
-// The card itself moves into the dialog, so nothing is written twice. Without scripts the details open in place.
 const page = document.querySelector('.case');
-const gap = Object.assign(document.createElement('div'), { className: 'project' });
-let opened = null;
-function swap(card) {
-  if (opened) {
-    page.close();
-    gap.replaceWith(opened);
-    opened.querySelector('details').open = false;
-  }
-  if (card) {
-    gap.style.height = `${card.offsetHeight}px`;
-    card.replaceWith(gap);
-    page.append(card);
-    card.querySelector('details').open = true;
-    page.setAttribute('aria-label', `${card.querySelector('h3').textContent} details`);
-    page.showModal();
-    page.scrollTop = 0;
-  }
-  opened = card;
-}
-async function showCase(card, animate = true) {
-  if (card === opened) return;
-  const moving = card || opened, art = moving.firstElementChild, back = card ? null : moving.querySelector('summary');
-  const apply = () => { swap(card); back?.focus({ preventScroll: true }); };
-  if (!animate) { apply(); return; }
-  moving.style.viewTransitionName = 'case';
-  art.style.viewTransitionName = 'case-art';
-  await change('case', apply);
-  moving.style.viewTransitionName = art.style.viewTransitionName = '';
-}
-const wanted = () => document.querySelector(`.project[id="${CSS.escape(location.hash.slice(1))}"]`);
-document.querySelectorAll('.project summary').forEach((summary) => summary.addEventListener('click', (e) => {
-  e.preventDefault();
-  const card = summary.closest('.project');
-  history.pushState({ inside: true }, '', `#${card.id}`);
-  showCase(card);
-}));
-function leave() {
-  if (history.state?.inside) { history.back(); return; } // popstate closes it
-  history.replaceState(null, '', location.pathname);
-  showCase(null);
-}
-page.querySelector('.close').addEventListener('click', leave);
-page.addEventListener('cancel', (e) => { e.preventDefault(); leave(); });
-addEventListener('popstate', () => showCase(wanted()));
-if (wanted()) showCase(wanted(), false);
+const sections = [...page.querySelectorAll(':scope > [id]')];
+const stalls = [...document.querySelectorAll('.shop')];
+const street = document.querySelector('.street');
+const narrow = matchMedia('(max-width: 959px)');
+const wrap = n => (n + stalls.length) % stalls.length;
+let current = 0;
 
-// Mark the section in view in the navigation, and move the drop of glass there.
-const drop = document.querySelector('.drop');
-function moveDrop() {
-  const link = document.querySelector('.bar [aria-current]');
-  if (!link) return;
-  drop.style.width = `${link.offsetWidth}px`;
-  drop.style.translate = `${link.offsetLeft}px`;
-}
-const links = new Map([...document.querySelectorAll('.bar a')].map((a) => [a.hash.slice(1), a]));
-const spy = new IntersectionObserver((entries) => {
-  for (const e of entries) {
-    const link = links.get(e.target.id);
-    if (e.isIntersecting) link.setAttribute('aria-current', 'true');
-    else link.removeAttribute('aria-current');
-  }
-  moveDrop();
-}, { rootMargin: '-35% 0px -65% 0px' });
-document.querySelectorAll('main > section').forEach((s) => spy.observe(s));
-new ResizeObserver(moveDrop).observe(document.querySelector('.bar'));
-
-// Liquid Glass: bend what is behind an element, strongest at its rim.
-// Only Chromium renders SVG filters in backdrop-filter; elsewhere the CSS glass stays.
-const canRefract = navigator.userAgentData?.brands.some((b) => b.brand === 'Chromium')
-  && !matchMedia('(prefers-reduced-transparency: reduce)').matches;
-
-// Each pixel's red and green say how far to shift the backdrop in x and y (mid-grey = none).
-function displacementMap(w, h, { bezel, strength }) {
-  const canvas = Object.assign(document.createElement('canvas'), { width: w, height: h });
-  const ctx = canvas.getContext('2d');
-  const image = ctx.createImageData(w, h);
-  const radius = Math.min(w, h) / 2;
-  const shift = new Float32Array(w * h * 2);
-  let max = 1;
-  for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) {
-      const px = x + .5 - w / 2, py = y + .5 - h / 2;
-      const cx = Math.sign(px) * Math.max(Math.abs(px) - (w / 2 - radius), 0);
-      const cy = Math.sign(py) * Math.max(Math.abs(py) - (h / 2 - radius), 0);
-      const len = Math.hypot(cx, cy) || 1;
-      const bend = strength * (1 - Math.min(Math.max(radius - len, 0) / bezel, 1)) ** 2;
-      const i = (y * w + x) * 2;
-      shift[i] = -cx / len * bend;
-      shift[i + 1] = -cy / len * bend;
-      max = Math.max(max, Math.abs(shift[i]), Math.abs(shift[i + 1]));
-    }
-  }
-  for (let i = 0; i < w * h; i++) {
-    image.data[i * 4] = 127.5 + 127.5 * shift[i * 2] / max;
-    image.data[i * 4 + 1] = 127.5 + 127.5 * shift[i * 2 + 1] / max;
-    image.data[i * 4 + 3] = 255;
-  }
-  ctx.putImageData(image, 0, 0);
-  return { href: canvas.toDataURL(), scale: max * 2 };
-}
-
-// Keep strength under half of bezel: past that the image folds over itself.
-function refract(el, { bezel, strength, after = '' }) {
-  const id = `glass-${refract.count = (refract.count || 0) + 1}`;
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('aria-hidden', 'true');
-  svg.style.cssText = 'position:absolute;width:0;height:0';
-  document.body.append(svg);
-  new ResizeObserver(() => {
-    const w = el.offsetWidth, h = el.offsetHeight;
-    if (!w || !h) return;
-    const size = Math.min(w, h);
-    const { href, scale } = displacementMap(w, h, { bezel: bezel * size, strength: strength * size });
-    svg.innerHTML = `<filter id="${id}" filterUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}" color-interpolation-filters="sRGB">
-      <feImage href="${href}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="map"/>
-      <feDisplacementMap in="SourceGraphic" in2="map" scale="${scale}" xChannelSelector="R" yChannelSelector="G"/></filter>`;
-    el.style.backdropFilter = `url(#${id}) ${after}`;
-  }).observe(el);
-}
-
-if (canRefract) {
-  refract(document.querySelector('.sweep'), { bezel: .5, strength: .24, after: 'blur(.6px) saturate(1.3)' });
-  refract(document.querySelector('.pour'), { bezel: .5, strength: .24, after: 'saturate(1.2)' });
-  refract(document.querySelector('.drop'), { bezel: .18, strength: .08 });
-  document.querySelectorAll('.glass').forEach((el) => refract(el, { bezel: .5, strength: .23, after: 'blur(3px) saturate(1.6)' }));
-}
-
-// Light spreads from where the glass is pressed.
-addEventListener('pointerdown', (e) => {
-  const el = e.target.closest('.glass');
-  if (!el) return;
-  const box = el.getBoundingClientRect();
-  el.style.setProperty('--x', `${e.clientX - box.left}px`);
-  el.style.setProperty('--y', `${e.clientY - box.top}px`);
+// The directory and the stalls both lead to the original project URLs.
+stalls.forEach((stall,i) => {
+  const project = document.getElementById(stall.hash.slice(1));
+  const link = document.createElement('a');
+  link.href = stall.hash;
+  const icon = project.querySelector('.badge');
+  const copy = icon.cloneNode();
+  copy.getContext('2d').drawImage(icon,0,0);
+  const brief = project.querySelector('.brief').cloneNode(true);
+  const name = document.createElement('strong');
+  name.textContent = brief.querySelector('h2').textContent;
+  brief.querySelector('h2').replaceWith(name);
+  link.append(copy, brief);
+  page.querySelector('.directory').append(link);
+  project.dataset.shop = i;
 });
+
+function centerStall(index) {
+  current = wrap(index);
+  stalls.forEach((stall,i) => {
+    const offset = wrap(i-current+2)-2;
+    stall.style.setProperty('--offset', offset);
+    stall.inert = narrow.matches && offset !== 0;
+    stall.classList.toggle('nearby',Math.abs(offset)===1);
+    stall.classList.toggle('active',!offset);
+  });
+}
+narrow.addEventListener('change',()=>centerStall(current));
+centerStall(0);
+street.querySelector('.prev').onclick = () => centerStall(current-1);
+street.querySelector('.next').onclick = () => centerStall(current+1);
+street.addEventListener('keydown', e => {
+  if (!['ArrowLeft','ArrowRight'].includes(e.key)) return;
+  e.preventDefault();
+  const n = stalls.indexOf(e.target);
+  centerStall((n<0?current:n) + (e.key==='ArrowRight'?1:-1));
+  stalls[current].focus({preventScroll:true});
+});
+let startX, startTime, swiped, tapTarget;
+street.addEventListener('pointerdown', e => {
+  startTime = e.timeStamp;
+  swiped = false;
+  tapTarget = null;
+  startX = narrow.matches && !e.target.closest('button') ? e.clientX : null;
+});
+street.addEventListener('pointerup', e => {
+  if (startX == null) return;
+  if (Math.abs(e.clientX - startX)<32) {
+    if (e.pointerType==='touch' && e.isPrimary && e.timeStamp-startTime<500) tapTarget = e.target.closest('.shop');
+    return;
+  }
+  swiped = true;
+  centerStall(current+(e.clientX<startX?1:-1));
+});
+// Chromium can discard the synthesized click immediately after a swipe.
+// Activate an unambiguous tap once and suppress its compatibility click.
+street.addEventListener('touchend', e => {
+  if (e.touches.length || !tapTarget || !e.cancelable) return;
+  e.preventDefault();
+  tapTarget.click();
+  tapTarget = null;
+}, {passive:false});
+street.addEventListener('click',e=>{
+  if (swiped && e.detail) { e.preventDefault(); swiped=false; return; }
+  if (narrow.matches && e.target.matches('.shops')) {
+    centerStall(current + (e.clientX < street.clientWidth/2 ? -1 : 1));
+  }
+},true);
+
+let active, opener;
+function route() {
+  const target = sections.find(el => '#'+el.id === location.hash);
+  if (active === target) return;
+  active = target;
+  if (!target) {
+    page.close();
+    (opener?.inert ? stalls[current] : opener || stalls[current]).focus({preventScroll:true});
+    opener = null;
+    return;
+  }
+  sections.forEach(el=>el.hidden=el!==target);
+  page.dataset.place = target.dataset.shop ?? target.id;
+  if (target.matches('.project')) centerStall(+target.dataset.shop);
+  page.setAttribute('aria-label',target.querySelector('h2').textContent);
+  if (!page.open) {
+    const from = opener?.getBoundingClientRect();
+    page.style.setProperty('--origin', from ? `${(from.x+from.width/2)/innerWidth*100}% ${(from.y+from.height/2)/innerHeight*100}%` : 'center');
+    page.showModal();
+  }
+  page.scrollTop = 0;
+  requestAnimationFrame(()=>{
+    if (target===active && !(document.activeElement.matches('.case .step') && document.activeElement.offsetWidth)) {
+      page.querySelector('.close').focus({preventScroll:true});
+    }
+  });
+}
+function visit(hash) {
+  if (page.open) history.replaceState(history.state,'',hash);
+  else history.pushState({market:true},'',hash);
+  route();
+}
+document.addEventListener('click',e=>{
+  const link=e.target.closest('a[href^="#"]');
+  if (!link || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+  e.preventDefault();
+  if (!page.open) opener=link;
+  visit(link.hash);
+});
+function leave() {
+  if (history.state?.market) return history.back();
+  history.replaceState(null,'',location.pathname+location.search);
+  route();
+}
+page.querySelector('.prev').onclick = () => visit(stalls[wrap(current-1)].hash);
+page.querySelector('.next').onclick = () => visit(stalls[wrap(current+1)].hash);
+page.querySelector('.close').onclick = leave;
+page.addEventListener('cancel',e=>{e.preventDefault();leave();});
+page.addEventListener('click',e=>{
+  if(e.target!==page) return;
+  const r=page.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) leave();
+});
+addEventListener('popstate',route);
+addEventListener('hashchange',route);
+route();

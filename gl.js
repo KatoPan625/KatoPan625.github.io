@@ -24,24 +24,33 @@ function sceneCanvas(parent) {
 }
 
 // step(dt) returns true while something still moves; then drawing stops until wake().
-function glLoop(canvas, { step, draw, resized }) {
-  let frame = 0, last = 0, visible = false;
-  const wake = () => { if (!frame && visible) { last = performance.now(); frame = requestAnimationFrame(tick); } };
+function glLoop(canvas, { step, draw }) {
+  let frame = 0, last = 0, visible = false, pending = false;
+  function wake() {
+    pending = true;
+    if (frame || !visible) return;
+    last = performance.now();
+    frame = requestAnimationFrame(tick);
+  }
   function tick(now) {
+    frame = 0;
+    if (!visible) return;
     const dt = Math.min(Math.max(now - last, 0) / 1000, .05);
     last = now;
-    const moving = step(dt);
+    pending = step(dt);
     draw();
-    frame = moving && visible ? requestAnimationFrame(tick) : 0;
+    if (pending) frame = requestAnimationFrame(tick);
   }
-  new IntersectionObserver((entries) => { visible = entries.at(-1).isIntersecting; wake(); }).observe(canvas);
+  new IntersectionObserver(entries => {
+    visible = entries.at(-1).isIntersecting;
+    if (visible && pending) wake();
+  }).observe(canvas);
   new ResizeObserver(() => {
     if (!canvas.clientWidth) return;
     const scale = Math.min(devicePixelRatio, 1.75);
     canvas.width = Math.round(canvas.clientWidth * scale);
     canvas.height = Math.round(canvas.clientHeight * scale);
-    resized?.();
-    draw();
+    wake();
   }).observe(canvas);
   // Losing the graphics context reveals whatever is under the canvas.
   canvas.addEventListener('webglcontextlost', () => { canvas.hidden = true; });
@@ -52,9 +61,43 @@ function glLoop(canvas, { step, draw, resized }) {
 function whenSeen(el, run) {
   if (stillMotion.matches) return;
   const seen = new IntersectionObserver((entries) => {
-    if (!entries.at(-1).isIntersecting) return;
+    if (entries.at(-1).intersectionRatio < .7) return;
     seen.disconnect();
-    run();
+    if (!stillMotion.matches) run();
   }, { threshold: .7 });
   seen.observe(el);
 }
+
+// One clock for the market. Dialog demos keep their own on-demand glLoop.
+const marketMotion = (() => {
+  const market = document.querySelector('.market'), dialog = document.querySelector('.case');
+  const jobs = new Set();
+  let frame = 0, last = 0, visible = false;
+  function tick(now) {
+    frame = 0;
+    if (now-last >= 1000/30-1) {
+      const dt = Math.min((now-last)/1000,.08);
+      last = now;
+      for (const job of jobs) job(dt);
+    }
+    if (jobs.size) frame = requestAnimationFrame(tick);
+  }
+  function resume() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    if (!visible || document.hidden || dialog.open || stillMotion.matches || !jobs.size) return;
+    last = performance.now();
+    frame = requestAnimationFrame(tick);
+  }
+  new IntersectionObserver(entries=>{
+    visible=entries.at(-1).isIntersecting;
+    resume();
+  }).observe(market);
+  document.addEventListener('visibilitychange',resume);
+  new MutationObserver(resume).observe(dialog,{attributeFilter:['open']});
+  stillMotion.addEventListener('change',resume);
+  return {
+    add(job) { jobs.add(job); if (!frame) resume(); },
+    remove(job) { jobs.delete(job); }
+  };
+})();

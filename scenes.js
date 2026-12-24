@@ -1,4 +1,4 @@
-// The moving parts in the project cards: a receipt being read, the system behind it,
+// The moving parts in the project list: a receipt being read, the system behind it,
 // a sentence becoming a card on a board, and a commit going through CI.
 const pause = (ms) => new Promise((done) => setTimeout(done, ms));
 const $ = (selector, within = document) => within.querySelector(selector);
@@ -117,18 +117,18 @@ function demo(button, run) {
         const ease = 1 - Math.exp(-dt * 6);
         turn = turn.map((v, i) => v + (aim[i] - v) * ease);
         if (scanning) {
-          scan += dt / 1.9;
+          scan = stillMotion.matches ? 1.31 : scan + dt / 1.9;
           show(scan);
           if (scan > 1.3) { scanning(); scanning = null; }
         }
         return !!scanning || Math.hypot(aim[0] - turn[0], aim[1] - turn[1]) > .002;
       },
     });
-    document.fonts.ready.then(() => { print(); draw(); });
-    $('.art', box).remove();
+    document.fonts.ready.then(() => { print(); wake(); });
+
     if (!stillMotion.matches) {
       box.addEventListener('pointermove', (e) => {
-        if (e.pointerType === 'touch') return;
+        if (stillMotion.matches || e.pointerType === 'touch') return;
         const r = box.getBoundingClientRect();
         aim = [-.5 + ((e.clientX - r.left) / r.width - .4) * .8, .12 + ((e.clientY - r.top) / r.height - .5) * .35];
         wake();
@@ -137,13 +137,20 @@ function demo(button, run) {
     }
   } else canvas.remove();
 
-  if (!wake || stillMotion.matches) return; // the facts are already on screen
   const start = demo(button, () => {
+    if (!wake || canvas.hidden || stillMotion.matches) {
+      scan = scan > 1 ? -.1 : 1.3;
+      button.textContent = scan > 1 ? 'Clear scan' : 'Scan receipt';
+      show(scan);
+      wake?.();
+      return;
+    }
     scan = -.1; show(scan);
     // Off screen the loop rests, so give up rather than wait for it.
     return Promise.race([new Promise((done) => { scanning = done; wake(); }), pause(4000)]).then(() => { scanning = null; scan = 1.3; show(scan); wake(); });
   });
-  whenSeen(box, start);
+  if (!wake || stillMotion.matches) button.textContent = 'Clear scan';
+  if (wake) whenSeen(box, start);
 })();
 
 /* ReceiptLens system: isometric blocks on three separate networks, and one receipt travelling through */
@@ -284,244 +291,4 @@ function demo(button, run) {
     }
   });
   whenSeen(box, start);
-})();
-
-/* Toolkit: one solid per coding agent, modelled on its mascot or mark: Claude Code, Codex, Antigravity */
-(() => {
-  const box = $('.agents'), items = [...box.querySelectorAll('li')];
-  // Right half of the Antigravity mark: over the top, round the foot, back underneath. The shader mirrors it.
-  const HALF = [[-.2, .85], [0, .92], [.2, .85], [.35, .6], [.46, .1], [.6, -.36], [.78, -.67], [.97, -.83], [.99, -.92], [.87, -.94], [.68, -.8], [.48, -.53], [.3, -.23], [.16, -.11], [0, -.08], [-.16, -.11]];
-  const ARCH = [[-.6, -.08], [-.6, .92]];
-  for (let i = 1; i < HALF.length - 2; i++) for (const t of [0, .5]) {
-    const [a, b, c, d] = HALF.slice(i - 1, i + 3);
-    ARCH.push([0, 1].map((k) => .5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3)));
-  }
-  ARCH.push(HALF.at(-2));
-  const canvas = sceneCanvas(box), gl = canvas.getContext('webgl2');
-  const program = gl && glProgram(gl, `#version 300 es
-    void main() { gl_Position = vec4(vec2(gl_VertexID & 1, gl_VertexID >> 1) * 4. - 1., 0, 1); }`, `#version 300 es
-    precision highp float;
-    uniform vec4 cell; uniform vec2 turn, arch[ARCH]; uniform float lift, light; uniform int kind, skin;   // skin: 0 plain, 1 Christmas, 2 Lunar New Year
-    out vec4 color;
-    float bar(vec2 p, vec2 a, vec2 b) { p -= a; b -= a; return length(p - b * clamp(dot(p, b) / dot(b, b), 0., 1.)); }
-    float rod(vec3 p, vec3 a, vec3 b) { p -= a; b -= a; return length(p - b * clamp(dot(p, b) / dot(b, b), 0., 1.)); }
-    float rect(vec2 p, vec2 reach) { p = abs(p) - reach; return length(max(p, 0.)) + min(max(p.x, p.y), 0.); }
-    float slab(float d, float z, float deep, float r) { vec2 w = vec2(d, abs(z) - deep) + r; return min(max(w.x, w.y), 0.) + length(max(w, 0.)) - r; }
-    float melt(float a, float b, float k) { float h = max(k - abs(a - b), 0.) / k; return min(a, b) - h * h * k * .25; }
-    float egg(vec3 p, vec3 r) { float k = length(p / r); return k * (k - 1.) / length(p / (r * r)); }
-    float prompt(vec2 p) { return min(min(bar(p, vec2(-.2, .11), vec2(-.08, 0)), bar(p, vec2(-.08, 0), vec2(-.2, -.11))), bar(p, vec2(.06, -.1), vec2(.2, -.1))); }
-    const float PIXEL = .118;
-    float crab(vec3 p) {
-      vec2 q = vec2(abs(p.x), p.y) / PIXEL;
-      float d = min(rect(q - vec2(0, 1), vec2(6, 3.75)), rect(q - vec2(6.5, .05), vec2(1.5, 1)));
-      d = min(d, min(rect(q - vec2(2.5, -3.25), vec2(.5, 1.5)), rect(q - vec2(4.5, -3.25), vec2(.5, 1.5))));
-      return slab(d * PIXEL, p.z, .2, .012);
-    }
-    float cloud(vec3 p) {
-      vec3 q = vec3(abs(p.x), p.yz);
-      float head = egg(p - vec3(0, .26, 0), vec3(.66, .5, .46));
-      head = melt(head, length(q - vec3(.17, .62, 0)) - .3, .07);
-      head = melt(head, length(q - vec3(.5, .46, 0)) - .28, .07);
-      head = melt(head, length(q - vec3(.6, .12, 0)) - .27, .07);
-      head = melt(head, length(q - vec3(.3, -.04, 0)) - .26, .07);
-      head = -melt(-head, .36 - p.z, .12);                                   // a flat face
-      head = max(head, -(slab(rect(p.xy - vec2(0, .24), vec2(.4, .24)) - .09, p.z - .5, .2, .02))); // with a screen set into it
-      float body = egg(p - vec3(0, -.52, 0), vec3(.29, .3, .23));
-      body = melt(body, rod(q, vec3(.27, -.4, 0), vec3(.43, -.62, .02)) - .095, .06);
-      body = melt(body, rod(q, vec3(.14, -.72, 0), vec3(.14, -.86, .02)) - .1, .05);
-      return min(head, body);
-    }
-    float bow(vec3 p) {
-      vec2 q = vec2(abs(p.x), p.y); float d = 1e3, side = 1.;
-      for (int i = 0, j = ARCH - 1; i < ARCH; j = i++) {
-        vec2 a = arch[i], b = arch[j]; d = min(d, bar(q, a, b));
-        if ((a.y > q.y) != (b.y > q.y) && q.x < (b.x - a.x) * (q.y - a.y) / (b.y - a.y) + a.x) side = -side;
-      }
-      return slab(side * d, p.z, .17, .07);
-    }
-    // Costumes. Those with two materials return the distance to each.
-    float box(vec3 p, vec3 at, vec3 reach) { p = abs(p - at) - reach; return length(max(p, 0.)) + min(max(p.x, max(p.y, p.z)), 0.); }
-    float around(vec3 p, float count) { float part = 6.2831853 / count, a = atan(p.x, p.z); return a - part * floor(a / part + .5); }
-    float cone(vec2 q, float top, float base, float r) { return max(dot(q - vec2(0, top), normalize(vec2(top - base, r))), base - q.y) - .025; }
-    vec2 santa(vec3 p) {
-      p -= vec3(.46, .6, 0); p.xy = mat2(.978, .208, -.208, .978) * p.xy;
-      float red = min(box(p, vec3(.01, .12, 0), vec3(.22, .07, .19)), box(p, vec3(.05, .24, 0), vec3(.17, .06, .15)));
-      red = min(red, min(box(p, vec3(.1, .34, 0), vec3(.12, .05, .11)), box(p, vec3(.23, .31, 0), vec3(.07, .05, .07))));
-      return vec2(red, min(box(p, vec3(0), vec3(.28, .065, .25)), box(p, vec3(.32, .22, 0), vec3(.065)))) - .004;
-    }
-    float leafHat(vec3 p) { p -= vec3(0, .56, 0); return cone(vec2(length(p.xz), p.y), .42, .02, .62); }
-    vec2 scarf(vec3 p) {
-      vec3 q = p - vec3(.15, 0, 0); q.x += (p.y + .3) * .12;
-      return vec2(length(vec2(length(p.xz) - .2, (p.y + .3) * .85)) - .085, box(q, vec3(0, -.5, .25), vec3(.055, .17, .015)) - .02);
-    }
-    float flower(vec3 p) {
-      float a = around(p.xzy, 5.);
-      return min((length(vec3(length(p.xy) * vec2(cos(a), sin(a)) - vec2(.095, 0), p.z * 1.4)) - .075) * .7, length(p - vec3(0, 0, .04)) - .045);
-    }
-    // The flower nearest to p: one on Codex, three on the Antigravity mark.
-    vec3 atFlower(vec3 p) {
-      if (kind == 1) return p - vec3(-.4, .62, .27);
-      vec3 a = p - vec3(-.29, .5, .19), b = p - vec3(-.06, .74, .19), c = p - vec3(.5, -.1, .19);
-      float x = dot(a, a), y = dot(b, b), z = dot(c, c);
-      return x < y && x < z ? a : y < z ? b : c;
-    }
-    vec3 atGift(vec3 p) { p -= vec3(.47, -.56, .13); p.xy = mat2(.97, -.24, .24, .97) * p.xy; return p; }
-    float gift(vec3 p) { return box(atGift(p), vec3(0), vec3(.105, .15, .012)) - .012; }
-    // A string of lights across the mark, front and back: distance to the bulbs and to the wire.
-    vec2 lights(vec3 p, float y, float sag, float w) {
-      p.z = abs(p.z) - .18; float gap = w / 3., x = gap * clamp(floor(p.x / gap + .5), -3., 3.);
-      float bulb = length(p - vec3(x, y - sag * (1. - x * x / w / w), .03)) - .048;
-      return vec2(bulb, max(length(vec2((p.y - y + sag * (1. - p.x * p.x / w / w)) * .85, p.z)) - .016, abs(p.x) - w));
-    }
-    vec2 lights(vec3 p) { vec2 a = lights(p, .56, .1, .33), b = lights(p, .2, .13, .45); return min(a, b); }
-    // A lantern under the arch: the paper, then its caps, cord and tassel.
-    vec2 lantern(vec3 p) {
-      float r = length(p.xz), y = p.y + .4;
-      return vec2(egg(vec3(p.x, y, p.z), vec3(.2, .16, .2)), min(max(r - .085, abs(abs(y) - .155) - .022), min(max(r - .012, abs(p.y + .15) - .12), max(r - .035 + .1 * (y + .2), abs(y + .27) - .1))));
-    }
-    float star(vec3 p) {
-      p.y -= 1.01; float a = abs(mod(atan(p.x, p.y) + .6283185, 1.2566371) - .6283185);
-      vec2 tip = vec2(.15, 0), edge = vec2(.0571, .0415) - tip;
-      return slab(dot(length(p.xy) * vec2(cos(a), sin(a)) - tip, normalize(vec2(edge.y, -edge.x))), p.z, .05, .02);
-    }
-    float solid(vec3 p) {
-      float d = kind == 0 ? crab(p) : kind == 1 ? cloud(p) : bow(p);
-      if (skin == 1) {
-        vec2 worn = kind == 0 ? santa(p) : kind == 1 ? scarf(p) : lights(p);
-        return min(kind == 2 ? min(d, star(p)) : d, min(worn.x, worn.y));
-      }
-      if (skin == 2) {
-        if (kind == 0) return min(d, leafHat(p));
-        vec2 worn = kind == 1 ? vec2(gift(p)) : lantern(p);
-        return min(min(d, flower(atFlower(p))), min(worn.x, worn.y));
-      }
-      return d;
-    }
-    #define SNOW mix(vec3(.95, .96, 1), vec3(.74, .84, .96), light)   // bluer on a white page
-    const vec3 RED = vec3(.80, .10, .12), GOLD = vec3(1, .78, .18);
-    vec4 costume(vec3 p, vec3 n) {   // w < 0: not part of it
-      const float ON = .004;
-      float angle = atan(p.x, p.z);
-      if (skin == 1) {
-        if (kind == 0) { vec2 h = santa(p); return min(h.x, h.y) > ON ? vec4(-1) : vec4(h.x < h.y ? RED : SNOW, 0); }
-        if (kind == 1) {
-          vec2 s = scarf(p);
-          if (min(s.x, s.y) < ON) return vec4(mix(RED, SNOW, smoothstep(-.15, .15, sin(s.x < s.y ? angle * 12. : p.y * 60.))), 0);
-          return p.y > .3 && n.y + (p.y - .62) * .9 + .05 * sin(p.x * 31.) * sin(p.z * 27. + 1.) > .72 ? vec4(SNOW, .1) : vec4(-1);
-        }
-        if (star(p) < ON) return vec4(GOLD, .5);
-        vec2 l = lights(p);
-        if (l.x < ON) {
-          float i = mod(floor(p.x / (p.y > .3 ? .11 : .15) + .5) + 6., 3.);
-          return vec4(i < .5 ? GOLD : i < 1.5 ? vec3(1, .25, .22) : vec3(.98, .97, .92), .6);
-        }
-        if (l.y < ON) return vec4(.05, .22, .14, 0);
-        return p.y > .84 + .025 * sin(p.x * 34.) || (n.y > .62 && p.y > .1) ? vec4(SNOW, .1) : vec4(-1);
-      }
-      if (kind == 0) return leafHat(p) > ON ? vec4(-1) : vec4(vec3(.93, .82, .56) * (.86 + .14 * smoothstep(-.5, .2, sin(length(p.xz) * 75.))), 0);
-      if (flower(atFlower(p)) < ON) return vec4(length(atFlower(p).xy) < .045 ? vec3(.86, .36, .10) : GOLD, .15);
-      if (kind == 1) return gift(p) > ON ? vec4(-1) : vec4(length(atGift(p).xy) < .055 && atGift(p).z > 0. ? GOLD : RED, .1);
-      vec2 l = lantern(p);
-      if (min(l.x, l.y) > ON) return vec4(-1);
-      return l.x < l.y ? vec4(vec3(.92, .13, .10) * (.82 + .18 * cos(angle * 10.)), .45) : vec4(GOLD, .2);
-    }
-    // Colour, and in w how much of it shines by itself.
-    vec4 paint(vec3 p, vec3 n) {
-      if (skin > 0) { vec4 worn = costume(p, n); if (worn.w >= 0.) return worn; }
-      if (kind == 0) return vec4(rect(vec2(abs(p.x), p.y) / PIXEL - vec2(3.5, 1.75), vec2(.5, 1)) < 0. && n.z > .5 ? vec3(.01) : vec3(.84, .45, .33), 0);
-      if (kind == 1) {
-        float px = 2. / cell.z;
-        if (p.z > .2 && p.z < .34 && rect(p.xy - vec2(0, .24), vec2(.4, .24)) < .085)
-          return mix(vec4(.05, .07, .22, 0), vec4(.5, .92, 1, 1), 1. - smoothstep(-px, px, prompt((p.xy - vec2(0, .24)) / 1.15) - .026));
-        return mix(vec4(.17, .38, .93, 0), vec4(.95, .95, 1, .5), p.z > 0. && p.y < -.3 ? 1. - smoothstep(-px, px, prompt((p.xy - vec2(0, -.48)) / .62) * .62 - .02) : 0.);
-      }
-      vec4 sum = vec4(.19, .52, 1, 1) * (.12 + 3. * smoothstep(.25, -.35, p.y));
-      sum += vec4(.97, .70, .12, 1) * 2.2 * exp(-dot(p.xy - vec2(-.2, .85), p.xy - vec2(-.2, .85)) * 9.);
-      sum += vec4(.95, .30, .22, 1) * 2.6 * exp(-dot(p.xy - vec2(.26, .68), p.xy - vec2(.26, .68)) * 8.);
-      sum += vec4(.45, .76, .38, 1) * 1.6 * exp(-dot(p.xy - vec2(-.42, .42), p.xy - vec2(-.42, .42)) * 9.);
-      sum += vec4(.55, .47, .95, 1) * 1.4 * exp(-dot(p.xy - vec2(.5, .05), p.xy - vec2(.5, .05)) * 10.);
-      return vec4(sum.rgb / sum.w, .25);
-    }
-    void main() {
-      vec2 at = (gl_FragCoord.xy - cell.xy) / cell.z;
-      float cy = cos(turn.x), sy = sin(turn.x), cx = cos(turn.y), sx = sin(turn.y);
-      mat3 spin = mat3(cy, 0, -sy, 0, 1, 0, sy, 0, cy) * mat3(1, 0, 0, 0, cx, sx, 0, -sx, cx), back = transpose(spin);
-      vec3 eye = vec3(0, 0, 5), ray = normalize(vec3(at.x * 1.25, at.y * 1.25 - lift, 0) - eye);
-      vec3 o = back * eye, r = back * ray, near = o;
-      float t = 3.6, least = 1e3, d;
-      for (int i = 0; i < 80; i++) {
-        d = solid(o + r * t);
-        if (d < least) { least = d; near = o + r * t; }
-        if (d < .001 || t > 6.4) break;
-        t += d * .85;
-      }
-      float cover = 1. - smoothstep(0., 2.5 / cell.z, least); // soft edge from the closest miss
-      if (cover <= 0.) discard;
-      vec2 e = vec2(.004, 0);
-      vec3 own = normalize(vec3(solid(near + e.xyy) - solid(near - e.xyy), solid(near + e.yxy) - solid(near - e.yxy), solid(near + e.yyx) - solid(near - e.yyx)));
-      vec4 base = paint(near, own);
-      vec3 n = spin * own, key = normalize(vec3(-.4, .7, .9));
-      float shine = kind == 2 ? .3 : .12;
-      vec3 c = base.rgb * (.42 + .68 * max(dot(n, key), 0.) + .1 * max(n.y, 0.));
-      c += shine * smoothstep(.6, .97, dot(reflect(ray, n), key)) * (1. - base.w);  // broad softbox
-      c += mix(base.rgb, vec3(1), .4) * pow(1. - max(dot(n, -ray), 0.), 3.) * mix(.45, .15, light); // rim
-      c = mix(c, base.rgb, base.w);
-      color = vec4(min(c, 1.), 1) * cover;
-    }`.replaceAll('ARCH', ARCH.length));
-  if (!program) { canvas.remove(); return; }
-  gl.useProgram(program);
-  gl.bindVertexArray(gl.createVertexArray());
-  const at = Object.fromEntries(['cell', 'turn', 'lift', 'light', 'kind', 'skin'].map((n) => [n, gl.getUniformLocation(program, n)]));
-  gl.uniform2fv(gl.getUniformLocation(program, 'arch'), ARCH.flat());
-  const REST = [-.42, .16], FULL = Math.PI * 2;
-  const solids = items.map(() => ({ turn: [...REST], aim: [...REST], lift: 0, up: 0, wait: 0 }));
-  const draw = () => {
-    if (gl.isContextLost()) return;
-    const w = canvas.width / solids.length, h = canvas.height;
-    gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.enable(gl.SCISSOR_TEST);
-    gl.uniform1f(at.light, document.documentElement.dataset.theme === 'light' ? 1 : 0);
-    gl.uniform1i(at.skin, Math.max(['', 'christmas', 'newyear'].indexOf(document.documentElement.dataset.skin || ''), 0));
-    solids.forEach((s, i) => {
-      gl.viewport(Math.round(i * w), 0, Math.ceil(w), h);
-      gl.scissor(Math.round(i * w), 0, Math.ceil(w), h);
-      gl.uniform4f(at.cell, (i + .5) * w, h * .5, Math.min(w, h) * .5, 0);
-      gl.uniform2f(at.turn, ...s.turn);
-      gl.uniform1f(at.lift, s.lift);
-      gl.uniform1i(at.kind, i);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-    });
-    gl.disable(gl.SCISSOR_TEST);
-  };
-  const wake = glLoop(canvas, {
-    draw,
-    step(dt) {
-      const ease = 1 - Math.exp(-dt * 3.2);
-      let moving = false;
-      for (const s of solids) {
-        if (s.wait > 0) { s.wait -= dt; moving = true; continue; }
-        s.turn = s.turn.map((v, i) => v + (s.aim[i] - v) * ease);
-        s.lift += (s.up - s.lift) * ease;
-        moving ||= Math.abs(s.aim[0] - s.turn[0]) + Math.abs(s.aim[1] - s.turn[1]) + Math.abs(s.up - s.lift) > .002;
-      }
-      return moving;
-    },
-  });
-  new MutationObserver(draw).observe(document.documentElement, { attributeFilter: ['data-theme', 'data-skin'] });
-  // One turn each when first seen. Under the pointer (or a tap) each faces you, hops and says hi.
-  whenSeen(box, () => { solids.forEach((s, i) => { s.wait = i * .16; s.turn[0] -= FULL; }); wake(); });
-  items.forEach((item, i) => {
-    const s = solids[i];
-    let leaving = 0;
-    const greet = (on) => {
-      item.classList.toggle('hello', on);
-      if (stillMotion.matches) return;
-      s.aim = on ? [0, .06] : [...REST];
-      s.up = on ? .1 : 0;
-      wake();
-    };
-    item.addEventListener('pointerenter', () => { clearTimeout(leaving); greet(true); });
-    // A finger leaves as soon as it lifts, so a tap keeps the greeting up for a moment.
-    item.addEventListener('pointerleave', (e) => { leaving = setTimeout(greet, e.pointerType === 'touch' ? 2200 : 0, false); });
-  });
 })();
