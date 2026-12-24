@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Phước An (Pan) · Backend & Web Developer</title>
-  <meta name="description" content="Phước An (Pan), backend and web developer. Backend services and APIs, web and mobile apps." />
+  <title>Phước An (Pan) · AI-native backend and web developer</title>
+  <meta name="description" content="Phước An (Pan), AI-native backend and web developer. Backend services and APIs, web and mobile apps." />
   <meta name="color-scheme" content="dark" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -22,8 +22,8 @@
   <header>
     <nav class="bar glass" aria-label="Sections">
       <a class="home" href="#top">Pan</a>
-      <a href="#about">About</a>
       <a href="#work">Work</a>
+      <a href="#about">About</a>
       <a href="#experience">Experience</a>
       <a href="#toolkit">Toolkit</a>
       <a href="#contact">Contact</a>
@@ -38,22 +38,11 @@
     <!-- Hero -->
     <section class="hero" id="top">
       <h1>Phước An</h1>
+      <p class="role">AI-native backend and web developer</p>
       <p class="lead">I design backend services and APIs, the infrastructure they run on, and web and mobile apps that are calm to use and easy to maintain.</p>
       <div class="cta">
         <a class="btn glass primary" href="#work">View selected work</a>
         <a class="btn glass" href="#contact">Get in touch</a>
-      </div>
-    </section>
-
-    <!-- About -->
-    <section id="about" class="section">
-      <h2>About</h2>
-      <div class="about">
-        <p class="statement">Good software, like good typography, should get out of the way.</p>
-        <div>
-          <p>I'm <strong>Phước An</strong>, though most people simply call me <strong>Pan</strong>. I previously studied Information Technology at the University of Transport Ho Chi Minh City (UTH).</p>
-          <p>Most of my work sits on the backend: database schemas, REST APIs and the services behind them. On the front, I build web apps with React and Next.js and mobile apps with Flutter. I also work on networking and cloud infrastructure, with four Google Cloud skill badges in secure networking, load balancing, app development and ML data preparation. I also enjoyed classical computer vision coursework, from contrast enhancement to corner detection.</p>
-        </div>
       </div>
     </section>
 
@@ -62,21 +51,64 @@
       <h2>Selected work</h2>
       <div class="projects">
       <article class="project">
-        <svg class="art" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1000" height="420" fill="#0a3d2e"/><path d="M380 60h240v400H380z" fill="#f5f5f7"/><rect x="440" y="92" width="120" height="14" rx="4" fill="#1d1d1f"/><rect x="410" y="138" width="92" height="9" rx="4" fill="#d2d2d7"/><rect x="556" y="138" width="34" height="9" rx="4" fill="#d2d2d7"/><rect x="410" y="174" width="70" height="9" rx="4" fill="#d2d2d7"/><rect x="556" y="174" width="34" height="9" rx="4" fill="#d2d2d7"/><rect x="410" y="210" width="104" height="9" rx="4" fill="#d2d2d7"/><rect x="556" y="210" width="34" height="9" rx="4" fill="#d2d2d7"/><rect x="410" y="246" width="84" height="9" rx="4" fill="#d2d2d7"/><rect x="556" y="246" width="34" height="9" rx="4" fill="#d2d2d7"/><rect x="410" y="300" width="60" height="16" rx="4" fill="#1d1d1f"/><rect x="520" y="300" width="70" height="16" rx="4" fill="#1d1d1f"/><rect x="396" y="284" width="208" height="48" rx="12" fill="none" stroke="#30d158" stroke-width="5"/><rect x="410" y="362" width="180" height="9" rx="4" fill="#d2d2d7"/></svg>
+        <div class="convert" data-state="word">
+          <div class="stage">
+            <div class="pane word">
+              <table>
+                <caption>Equipment report.docx</caption>
+                <thead><tr><th scope="col">Room</th><th scope="col">Item</th><th scope="col">Code</th><th scope="col">Checked</th></tr></thead>
+                <tbody>
+                  <tr><th colspan="4" scope="rowgroup">I. Computer lab</th></tr>
+                  <tr><td rowspan="3">Room A1</td><td>Monitor</td><td>MN-014</td><td>12/03/2026</td></tr>
+                  <tr><td>Keyboard</td><td></td><td>12/03/2026</td></tr>
+                  <tr><td>Projector</td><td>PJ-003</td><td>31/02/2026</td></tr>
+                  <tr><th colspan="4" scope="rowgroup">II. Library</th></tr>
+                  <tr><td rowspan="2">Reading hall</td><td>Scanner</td><td>SC-002</td><td>05/03/2026</td></tr>
+                  <tr><td>Printer</td><td>PR-009</td><td>06/03/2026</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="pane sheet" inert>
+              <table>
+                <caption>Equipment report.xlsx</caption>
+                <thead><tr><th scope="col">Room</th><th scope="col">Item</th><th scope="col">Code</th><th scope="col">Checked</th></tr></thead>
+                <tbody data-sheet="lab">
+                  <tr><td>Room A1</td><td>Monitor</td><td>MN-014</td><td>12/03/2026</td></tr>
+                  <tr><td class="filled">Room A1</td><td>Keyboard</td><td class="flag">Missing</td><td>12/03/2026</td></tr>
+                  <tr><td class="filled">Room A1</td><td>Projector</td><td>PJ-003</td><td class="flag">31/02/2026 is not a date</td></tr>
+                </tbody>
+                <tbody data-sheet="library" hidden>
+                  <tr><td>Reading hall</td><td>Scanner</td><td>SC-002</td><td>05/03/2026</td></tr>
+                  <tr><td class="filled">Reading hall</td><td>Printer</td><td>PR-009</td><td>06/03/2026</td></tr>
+                </tbody>
+              </table>
+              <div class="tabs" role="group" aria-label="Sheets">
+                <button type="button" aria-pressed="true" data-open="lab">Computer lab</button>
+                <button type="button" aria-pressed="false" data-open="library">Library</button>
+              </div>
+            </div>
+            <div class="pour" aria-hidden="true"></div>
+          </div>
+          <div class="convert-bar">
+            <button class="btn glass primary" type="button" hidden>Convert to Excel</button>
+            <p role="status">A sample Word report: merged cells, two sections in one table.</p>
+          </div>
+        </div>
         <div class="p-body">
-          <h3>ReceiptLens</h3>
-          <p class="p-meta">Personal project, 2026. Backend, networking and cloud.</p>
-          <p>Snap a receipt and it reads the merchant, date and total, then adds it to your monthly spending. A self-hosted, zero-cost rebuild of the Google Cloud patterns behind my Skills Boost badges: secure networking, load balancing, event-driven processing and ML-based OCR.</p>
-          <p class="status"><a class="glass" href="https://github.com/KatoPan625/receiptlens" rel="noopener" aria-label="ReceiptLens source on GitHub">Source on GitHub</a></p>
+          <h3>DocSheet</h3>
+          <p class="p-meta">Personal project, 2026. Web app.</p>
+          <p class="proof">In active development. A few people already use it for real office reports.</p>
+          <p>Turns the tables in Word files, PDFs, scans and photos into Excel workbooks or Google Sheets, one sheet per section. Files are read entirely in the browser and only leave it if you send the result to Google Sheets.</p>
+          <p class="status"><a class="glass" href="https://github.com/KatoPan625/docsheet" rel="noopener" aria-label="DocSheet source on GitHub">Source on GitHub</a> <a class="glass" href="https://docsheet-vn.vercel.app" rel="noopener" aria-label="DocSheet live site">Live site</a></p>
           <details>
-            <summary class="glass">How ReceiptLens is built</summary>
+            <summary class="glass">How DocSheet is built</summary>
               <ul class="points">
-                <li>Three isolated Docker networks with an Internet-less data tier; one TLS entry point behind Nginx with ModSecurity and the OWASP Core Rule Set.</li>
-                <li>HAProxy across API replicas with a metrics-driven autoscaler: 9,074 requests at 80 req/s, 0 errors, p95 10.72 ms.</li>
-                <li>FastAPI and PostgreSQL, images in S3-compatible storage, RabbitMQ with dead-lettering, and a PaddleOCR worker for Vietnamese receipts.</li>
-                <li>Flutter client for Android and the web, Prometheus and Grafana, CI with a Trivy gate, and a one-command Ansible rebuild on an empty Ubuntu server.</li>
+                <li>Reads scanned PDFs and phone photos with Vietnamese OCR in the browser, and keeps working offline after the first visit.</li>
+                <li>Parses .docx directly: splits sections by Roman-numeral headings, merged header rows or numbered bold paragraphs, and fills vertically merged cells.</li>
+                <li>Merges many reports into one workbook with continuous numbering, filters, a statistics sheet and validation for missing IDs, impossible dates and duplicates.</li>
+                <li>Pushes results to Google Sheets with the narrow drive.file OAuth scope; deployed on Vercel.</li>
               </ul>
-              <p class="stack">FastAPI, PostgreSQL, Docker, RabbitMQ, HAProxy, Ansible, Flutter</p>
+              <p class="stack">TypeScript, React, Vite, ExcelJS, Tesseract.js, Google Sheets API, Vitest</p>
           </details>
         </div>
       </article>
@@ -86,13 +118,14 @@
         <div class="p-body">
           <h3>Network Quality Map</h3>
           <p class="p-meta">UTH × VNPT NET, team of 4, 2026. Backend and API.</p>
+          <p class="proof">Every province in Vietnam and all 168 wards and communes of Ho Chi Minh City, hour by hour.</p>
           <p>A web map that shows 4G mobile network quality by region, built during the UTH × VNPT NET enterprise semester. KPIs are computed per cell and rolled up to provinces and wards with traffic-weighted averages.</p>
           <p class="status">Private repository</p>
           <details>
             <summary class="glass">How Network Quality Map is built</summary>
               <ul class="points">
                 <li>Built the FastAPI backend on PostgreSQL 17 with PostGIS, and wrote the API contract for the map frontend.</li>
-                <li>Covers 34 provinces and 168 wards of Ho Chi Minh City, hourly over 30 days, on clearly labelled simulated data.</li>
+                <li>Covers 34 provinces and 168 wards and communes, hourly over 30 days, on clearly labelled simulated data.</li>
                 <li>Only aggregated figures are exposed; no station coordinates or subscriber data.</li>
               </ul>
               <p class="stack">FastAPI, PostgreSQL, PostGIS, Python</p>
@@ -105,6 +138,7 @@
         <div class="p-body">
           <h3>Student OS</h3>
           <p class="p-meta">Personal project, 2026. Full stack.</p>
+          <p class="proof">Turns a plain sentence into a deadline or a class on the calendar.</p>
           <p>A personal study dashboard: subjects, assignments on a To do / Doing / Done board, and a calendar of classes and deadlines in Vietnam time.</p>
           <p class="status">Private repository</p>
           <details>
@@ -120,29 +154,11 @@
       </article>
 
       <article class="project">
-        <svg class="art" viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="340" fill="#0f5132"/><rect x="90" y="50" width="420" height="320" rx="16" fill="#f5f5f7"/><path d="M90 66a16 16 0 0 1 16-16h388a16 16 0 0 1 16 16v26H90z" fill="#30d158"/><path d="M90 134h420M90 176h420M90 218h420M90 260h420M90 302h420M160 92v260M330 92v260M420 92v260" stroke="#d2d2d7" stroke-width="2"/><rect x="106" y="109" width="34" height="8" rx="4" fill="#86868b"/><rect x="176" y="109" width="120" height="8" rx="4" fill="#86868b"/><rect x="346" y="109" width="52" height="8" rx="4" fill="#d2d2d7"/><rect x="436" y="109" width="48" height="8" rx="4" fill="#d2d2d7"/><rect x="106" y="151" width="34" height="8" rx="4" fill="#86868b"/><rect x="176" y="151" width="96" height="8" rx="4" fill="#86868b"/><rect x="346" y="151" width="52" height="8" rx="4" fill="#d2d2d7"/><rect x="436" y="151" width="48" height="8" rx="4" fill="#d2d2d7"/><rect x="106" y="193" width="34" height="8" rx="4" fill="#86868b"/><rect x="176" y="193" width="132" height="8" rx="4" fill="#86868b"/><rect x="346" y="193" width="52" height="8" rx="4" fill="#d2d2d7"/><rect x="436" y="193" width="48" height="8" rx="4" fill="#d2d2d7"/><rect x="106" y="235" width="34" height="8" rx="4" fill="#86868b"/><rect x="176" y="235" width="84" height="8" rx="4" fill="#86868b"/><rect x="346" y="235" width="52" height="8" rx="4" fill="#d2d2d7"/><rect x="436" y="235" width="48" height="8" rx="4" fill="#d2d2d7"/><rect x="106" y="277" width="34" height="8" rx="4" fill="#86868b"/><rect x="176" y="277" width="110" height="8" rx="4" fill="#86868b"/><rect x="346" y="277" width="52" height="8" rx="4" fill="#d2d2d7"/><rect x="436" y="277" width="48" height="8" rx="4" fill="#d2d2d7"/><rect x="106" y="319" width="34" height="8" rx="4" fill="#86868b"/><rect x="176" y="319" width="124" height="8" rx="4" fill="#86868b"/><rect x="346" y="319" width="52" height="8" rx="4" fill="#d2d2d7"/><rect x="436" y="319" width="48" height="8" rx="4" fill="#d2d2d7"/></svg>
-        <div class="p-body">
-          <h3>DocSheet</h3>
-          <p class="p-meta">Personal project, 2026. Web app.</p>
-          <p>Turns the tables in Word reports into Excel workbooks or Google Sheets, one sheet per section. Files are processed entirely in the browser and never uploaded to a server.</p>
-          <p class="status"><a class="glass" href="https://github.com/KatoPan625/docsheet" rel="noopener" aria-label="DocSheet source on GitHub">Source on GitHub</a> <a class="glass" href="https://docsheet-vn.vercel.app" rel="noopener" aria-label="DocSheet live site">Live site</a></p>
-          <details>
-            <summary class="glass">How DocSheet is built</summary>
-              <ul class="points">
-                <li>Parses .docx directly: splits sections by Roman-numeral headings, merged header rows or numbered bold paragraphs, and fills vertically merged cells.</li>
-                <li>Merges many reports into one workbook with continuous numbering, filters, a statistics sheet and validation for missing IDs, impossible dates and duplicates.</li>
-                <li>Pushes results to Google Sheets with the narrow drive.file OAuth scope; deployed on Vercel.</li>
-              </ul>
-              <p class="stack">TypeScript, React, Vite, ExcelJS, Google Sheets API, Vitest</p>
-          </details>
-        </div>
-      </article>
-
-      <article class="project">
         <svg class="art" viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="340" fill="#2c2c2e"/><rect x="60" y="46" width="234" height="92" rx="18" fill="#48484a"/><circle cx="86" cy="76" r="7" fill="#30d158"/><rect x="104" y="71" width="110" height="10" rx="4" fill="#f5f5f7"/><rect x="80" y="104" width="70" height="8" rx="4" fill="#98989d"/><rect x="160" y="104" width="44" height="8" rx="4" fill="#98989d"/><rect x="306" y="46" width="234" height="92" rx="18" fill="#48484a"/><circle cx="332" cy="76" r="7" fill="#30d158"/><rect x="350" y="71" width="110" height="10" rx="4" fill="#f5f5f7"/><rect x="326" y="104" width="70" height="8" rx="4" fill="#98989d"/><rect x="406" y="104" width="44" height="8" rx="4" fill="#98989d"/><rect x="60" y="150" width="234" height="92" rx="18" fill="#48484a"/><circle cx="86" cy="180" r="7" fill="#ff9f0a"/><rect x="104" y="175" width="110" height="10" rx="4" fill="#f5f5f7"/><rect x="80" y="208" width="70" height="8" rx="4" fill="#98989d"/><rect x="160" y="208" width="44" height="8" rx="4" fill="#98989d"/><rect x="306" y="150" width="234" height="92" rx="18" fill="#48484a"/><circle cx="332" cy="180" r="7" fill="#30d158"/><rect x="350" y="175" width="110" height="10" rx="4" fill="#f5f5f7"/><rect x="326" y="208" width="70" height="8" rx="4" fill="#98989d"/><rect x="406" y="208" width="44" height="8" rx="4" fill="#98989d"/><rect x="60" y="254" width="234" height="92" rx="18" fill="#48484a"/><circle cx="86" cy="284" r="7" fill="#ff453a"/><rect x="104" y="279" width="110" height="10" rx="4" fill="#f5f5f7"/><rect x="80" y="312" width="70" height="8" rx="4" fill="#98989d"/><rect x="160" y="312" width="44" height="8" rx="4" fill="#98989d"/><rect x="306" y="254" width="234" height="92" rx="18" fill="#48484a"/><circle cx="332" cy="284" r="7" fill="#30d158"/><rect x="350" y="279" width="110" height="10" rx="4" fill="#f5f5f7"/><rect x="326" y="312" width="70" height="8" rx="4" fill="#98989d"/><rect x="406" y="312" width="44" height="8" rx="4" fill="#98989d"/></svg>
         <div class="p-body">
           <h3>Dev Command Center</h3>
           <p class="p-meta">Personal project, 2026. Developer tooling.</p>
+          <p class="proof">Reachable only from this machine, with a new access token on every start.</p>
           <p>A local dashboard that shows every git project on my machine in one place, with its GitHub and Vercel status and the state of the system it runs on.</p>
           <p class="status"><a class="glass" href="https://github.com/KatoPan625/DevCommandCenter" rel="noopener" aria-label="Dev Command Center source on GitHub">Source on GitHub</a></p>
           <details>
@@ -156,6 +172,39 @@
           </details>
         </div>
       </article>
+
+      <article class="project">
+        <svg class="art" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1000" height="420" fill="#0a3d2e"/><path d="M380 60h240v400H380z" fill="#f5f5f7"/><rect x="440" y="92" width="120" height="14" rx="4" fill="#1d1d1f"/><rect x="410" y="138" width="92" height="9" rx="4" fill="#d2d2d7"/><rect x="556" y="138" width="34" height="9" rx="4" fill="#d2d2d7"/><rect x="410" y="174" width="70" height="9" rx="4" fill="#d2d2d7"/><rect x="556" y="174" width="34" height="9" rx="4" fill="#d2d2d7"/><rect x="410" y="210" width="104" height="9" rx="4" fill="#d2d2d7"/><rect x="556" y="210" width="34" height="9" rx="4" fill="#d2d2d7"/><rect x="410" y="246" width="84" height="9" rx="4" fill="#d2d2d7"/><rect x="556" y="246" width="34" height="9" rx="4" fill="#d2d2d7"/><rect x="410" y="300" width="60" height="16" rx="4" fill="#1d1d1f"/><rect x="520" y="300" width="70" height="16" rx="4" fill="#1d1d1f"/><rect x="396" y="284" width="208" height="48" rx="12" fill="none" stroke="#30d158" stroke-width="5"/><rect x="410" y="362" width="180" height="9" rx="4" fill="#d2d2d7"/></svg>
+        <div class="p-body">
+          <h3>ReceiptLens</h3>
+          <p class="p-meta">Personal project, 2026. Backend, networking and cloud. No longer in active development.</p>
+          <p class="proof">9,074 requests, 0 errors and a p95 of 10.72 ms in a load test at 80 requests per second.</p>
+          <p>Snap a receipt and it reads the merchant, date and total, then adds it to your monthly spending. Tested on synthetic receipts so far. A self-hosted, zero-cost rebuild of common Google Cloud patterns: secure networking, load balancing, event-driven processing and ML-based OCR.</p>
+          <p class="status"><a class="glass" href="https://github.com/KatoPan625/receiptlens" rel="noopener" aria-label="ReceiptLens source on GitHub">Source on GitHub</a></p>
+          <details>
+            <summary class="glass">How ReceiptLens is built</summary>
+              <ul class="points">
+                <li>Three isolated Docker networks with an Internet-less data tier; one TLS entry point behind Nginx with ModSecurity and the OWASP Core Rule Set.</li>
+                <li>HAProxy across API replicas with a metrics-driven autoscaler: 9,074 requests at 80 req/s, 0 errors, p95 10.72 ms.</li>
+                <li>FastAPI and PostgreSQL, images in S3-compatible storage, RabbitMQ with dead-lettering, and a PaddleOCR worker for Vietnamese receipts.</li>
+                <li>Flutter client for Android and the web, Prometheus and Grafana, CI with a Trivy gate, and a one-command Ansible rebuild on an empty Ubuntu server.</li>
+              </ul>
+              <p class="stack">FastAPI, PostgreSQL, Docker, RabbitMQ, HAProxy, Ansible, Flutter</p>
+          </details>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section">
+      <h2>About</h2>
+      <div class="about">
+        <p class="statement">Good software, like good typography, should get out of the way.</p>
+        <div>
+          <p>I'm <strong>Phước An</strong>, though most people simply call me <strong>Pan</strong>. My background is in Information Technology at the University of Transport Ho Chi Minh City (UTH).</p>
+          <p>Most of my work sits on the backend: database schemas, REST APIs and the services behind them. On the front, I build web apps with React and Next.js and mobile apps with Flutter. I also work on networking and cloud infrastructure. I work with several AI coding agents: I plan and split the work, they draft and review, and I check the results before anything ships. I also enjoyed classical computer vision coursework, from contrast enhancement to corner detection.</p>
+        </div>
       </div>
     </section>
 
@@ -164,15 +213,15 @@
       <h2>Experience and education</h2>
       <ol class="timeline">
         <li>
-          <p class="t-date">2026 to present</p>
+          <p class="t-date">Nov 2026 to Mar 2027</p>
           <h3>Enterprise Semester, UTH × VNPT NET</h3>
           <p class="t-role">Backend &amp; API</p>
           <p>Building the backend of a network quality map with a four-person team, working with mentors from VNPT NET.</p>
         </li>
         <li>
-          <!-- TODO: add the years, e.g. <p class="t-date">2023 to 2026</p> -->
+          <p class="t-date">2023 to 2027</p>
           <h3>University of Transport Ho Chi Minh City (UTH)</h3>
-          <p class="t-role">Previously studied Information Technology</p>
+          <p class="t-role">Information Technology</p>
           <p>Coursework in software engineering, databases and computer vision.</p>
         </li>
       </ol>
@@ -185,7 +234,7 @@
         <div><dt>Backend</dt><dd>Python, FastAPI, PostgreSQL</dd></div>
         <div><dt>Frontend</dt><dd>TypeScript, React, Flutter</dd></div>
         <div><dt>Tools</dt><dd>Git, Docker, Linux</dd></div>
-        <div><dt>AI</dt><dd>Claude Code, Gemini API</dd></div>
+        <div><dt>AI</dt><dd>Claude Code, Codex, Antigravity</dd></div>
         <div><dt>Languages</dt><dd>Vietnamese, English</dd></div>
       </dl>
     </section>
@@ -209,6 +258,8 @@
   <footer class="colophon">
     <p>© <span id="year">2026</span> Phước An</p>
   </footer>
+
+  <div class="sweep" aria-hidden="true"></div>
 
   <script src="script.js"></script>
 </body>

@@ -3,11 +3,34 @@ const root = document.documentElement;
 // Theme toggle: dark by default, remembers the viewer's choice.
 document.querySelector('.theme').addEventListener('click', () => {
   const next = root.dataset.theme === 'light' ? 'dark' : 'light';
-  root.dataset.theme = next;
+  const apply = () => { root.dataset.theme = next; };
+  // The wipe itself is in styles.css; without support or with reduced motion the theme just switches.
+  if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(apply);
+  else apply();
   try { localStorage.setItem('theme', next); } catch (e) { /* storage blocked: theme lasts this visit only */ }
 });
 
 document.getElementById('year').textContent = new Date().getFullYear();
+
+// DocSheet demo: one press turns the sample Word table into Excel, the next turns it back.
+const convert = document.querySelector('.convert');
+const convertButton = convert.querySelector('.btn');
+convertButton.hidden = false;
+convertButton.addEventListener('click', () => {
+  const toExcel = convert.dataset.state === 'word';
+  convert.dataset.state = toExcel ? 'excel' : 'word';
+  convert.querySelector('.word').inert = toExcel;
+  convert.querySelector('.sheet').inert = !toExcel;
+  convertButton.textContent = toExcel ? 'Back to Word' : 'Convert to Excel';
+  convert.querySelector('[role="status"]').textContent = toExcel
+    ? 'One sheet per section, merged cells filled in, two problems flagged.'
+    : 'A sample Word report: merged cells, two sections in one table.';
+});
+const tabs = convert.querySelectorAll('.tabs button');
+tabs.forEach((tab) => tab.addEventListener('click', () => {
+  tabs.forEach((t) => t.setAttribute('aria-pressed', t === tab));
+  convert.querySelectorAll('[data-sheet]').forEach((body) => { body.hidden = body.dataset.sheet !== tab.dataset.open; });
+}));
 
 // Mark the section in view in the navigation, and move the drop of glass there.
 const drop = document.querySelector('.drop');
@@ -56,7 +79,9 @@ function displacementMap(w, h, { bezel, strength }) {
     }
   }
   for (let i = 0; i < w * h; i++) {
-    image.data.set([127.5 + 127.5 * shift[i * 2] / max, 127.5 + 127.5 * shift[i * 2 + 1] / max, 128, 255], i * 4);
+    image.data[i * 4] = 127.5 + 127.5 * shift[i * 2] / max;
+    image.data[i * 4 + 1] = 127.5 + 127.5 * shift[i * 2 + 1] / max;
+    image.data[i * 4 + 3] = 255;
   }
   ctx.putImageData(image, 0, 0);
   return { href: canvas.toDataURL(), scale: max * 2 };
@@ -72,7 +97,8 @@ function refract(el, { bezel, strength, after = '' }) {
   new ResizeObserver(() => {
     const w = el.offsetWidth, h = el.offsetHeight;
     if (!w || !h) return;
-    const { href, scale } = displacementMap(w, h, { bezel: bezel * h, strength: strength * h });
+    const size = Math.min(w, h);
+    const { href, scale } = displacementMap(w, h, { bezel: bezel * size, strength: strength * size });
     svg.innerHTML = `<filter id="${id}" filterUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}" color-interpolation-filters="sRGB">
       <feImage href="${href}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="map"/>
       <feDisplacementMap in="SourceGraphic" in2="map" scale="${scale}" xChannelSelector="R" yChannelSelector="G"/></filter>`;
@@ -81,6 +107,8 @@ function refract(el, { bezel, strength, after = '' }) {
 }
 
 if (canRefract) {
+  refract(document.querySelector('.sweep'), { bezel: .5, strength: .24, after: 'blur(.6px) saturate(1.3)' });
+  refract(document.querySelector('.pour'), { bezel: .5, strength: .24, after: 'saturate(1.2)' });
   refract(document.querySelector('.drop'), { bezel: .18, strength: .08 });
   document.querySelectorAll('.glass').forEach((el) => refract(el, { bezel: .5, strength: .23, after: 'blur(3px) saturate(1.6)' }));
 }
